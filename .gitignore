@@ -235,3 +235,4 @@ pyproject.toml
 uv.lock
 
 log.txt
+gitpush.sh
