@@ -36,6 +36,8 @@ class GameManager:
         self.player = player
         self.enemy_trainers = enemy_trainers
         self.bag = bag if bag is not None else Bag([], [])
+        self.cur_time = 0
+        self.player_spawns: dict[str, Position] = {}
         
         # Check If you should change scene
         self.should_change_scene = False
@@ -67,7 +69,10 @@ class GameManager:
             self.next_map = ""
             self.should_change_scene = False
             if self.player:
-                self.player.position = self.maps[self.current_map_key].spawn
+                self.player.position = self.maps[self.current_map_key].spawn.copy()
+    
+    def check_bush (self, rect: pg.Rect) -> bool:
+        return self.maps[self.current_map_key].check_bush_collision(rect)
             
     def check_collision(self, rect: pg.Rect) -> bool:
         if self.maps[self.current_map_key].check_collision(rect):
@@ -101,11 +106,21 @@ class GameManager:
         for key, m in self.maps.items():
             block = m.to_dict()
             block["enemy_trainers"] = [t.to_dict() for t in self.enemy_trainers.get(key, [])]
-            spawn = self.player_spawns.get(key)
-            block["player"] = {
-                "x": spawn["x"] / GameSettings.TILE_SIZE,
-                "y": spawn["y"] / GameSettings.TILE_SIZE
-            }
+            # spawn = self.player_spawns.get(key)
+            spawn = getattr(self, "player_spawns", {}).get(key)
+            print("DEBUG spawn type:", type(spawn), spawn)
+            if spawn is None:
+                block["player"] = None
+            elif hasattr(spawn, "x") and hasattr(spawn, "y"):
+                block["player"] = {
+                    "x": spawn.x / GameSettings.TILE_SIZE,
+                    "y": spawn.y / GameSettings.TILE_SIZE
+                }
+            else:
+                block["player"] = {
+                    "x": spawn["x"] / GameSettings.TILE_SIZE,
+                    "y": spawn["y"] / GameSettings.TILE_SIZE
+                }
             map_blocks.append(block)
         return {
             "map": map_blocks,
@@ -143,6 +158,7 @@ class GameManager:
             trainers,
             bag=None
         )
+        gm.player_spawns = player_spawns
         gm.current_map_key = current_map
         
         Logger.info("Loading enemy trainers")

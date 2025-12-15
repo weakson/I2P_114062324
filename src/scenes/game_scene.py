@@ -2,12 +2,15 @@ import pygame as pg
 import threading
 import time
 
+from src.interface.components.slider import Slider
+from src.interface.components.checkbox import Checkbox
 from src.scenes.scene import Scene
 from src.core import GameManager, OnlineManager
 from src.utils import Logger, PositionCamera, GameSettings, Position
-from src.core.services import sound_manager
+from src.core.services import sound_manager, scene_manager
 from src.sprites import Sprite
 from typing import override
+from src.interface.components import Button
 
 class GameScene(Scene):
     game_manager: GameManager
@@ -29,8 +32,61 @@ class GameScene(Scene):
         else:
             self.online_manager = None
         self.sprite_online = Sprite("ingame_ui/options1.png", (GameSettings.TILE_SIZE, GameSettings.TILE_SIZE))
+
+        px, py = GameSettings.SCREEN_WIDTH // 2, GameSettings.SCREEN_HEIGHT * 3 // 4
+        self.show_overlay = ""
+
+        self.backpack_button = Button(
+            "UI/button_backpack.png", "UI/button_backpack_hover.png",
+            px + 475, py - 500, 60, 60,
+            lambda: setattr (self, 'show_overlay', "backpack")
+        )
+        self.setting_button = Button(
+            "UI/button_setting.png", "UI/button_setting_hover.png",
+            px + 550, py - 500, 60, 60,
+            lambda: setattr (self, 'show_overlay', "settings")
+        )
+        self.back_button = Button(
+            "UI/button_x.png", "UI/button_x_hover.png",
+            960, 155, 60, 60,
+            lambda: setattr (self, 'show_overlay', "")
+        )
+        self.save_button = Button(
+            "UI/button_save.png", "UI/button_save_hover.png",
+            285, 550, 75, 75,
+            lambda: self.game_manager.save("saves/backup.json")
+        )
+        self.load_button = Button(
+            "UI/button_load.png", "UI/button_load_hover.png",
+            385, 550, 75, 75,
+            self._on_load_backup
+        )
+        self.home_button = Button(
+            "UI/button_back.png", "UI/button_back_hover.png",
+            485, 550, 75, 75,
+            lambda: (scene_manager.change_scene("menu"), setattr (self, 'show_overlay', ""))
+        )
+        self.mute_checkbox = Checkbox(
+            img_on_path="UI/raw/UI_Flat_ToggleOn03a.png",
+            img_off_path="UI/raw/UI_Flat_ToggleOff03a.png",
+            x = 500,
+            y = 300,
+            width = 64,
+            height = 25,
+            on_click = lambda: sound_manager.set_muted()
+        )
+        self.volume_slider = Slider(
+            "UI/raw/UI_Flat_BarFill01f.png",
+            "UI/raw/UI_Flat_ToggleOn02a.png",
+            x=285, y=450, width=400, height=20, min_value=0, max_value=100, value=70,
+            on_press=lambda v: sound_manager.set_volume(v / 100.0)
+        )
         
-        
+    def _on_load_backup(self):
+        new_manager = GameManager.load("saves/backup.json")
+        if new_manager is not None:
+            self.game_manager = new_manager
+
     @override
     def enter(self) -> None:
         sound_manager.play_bgm("RBY 103 Pallet Town.ogg")
@@ -55,6 +111,20 @@ class GameScene(Scene):
             
         # Update others
         self.game_manager.bag.update(dt)
+
+        self.backpack_button.update (dt)
+        self.setting_button.update (dt)
+
+        if self.show_overlay == "settings":
+            self.back_button.update (dt)
+            self.mute_checkbox.update (dt)
+            self.volume_slider.update (dt)
+            self.save_button.update (dt)
+            self.load_button.update (dt)
+            self.home_button.update (dt)
+        
+        if self.show_overlay == "backpack":
+            self.back_button.update (dt)
         
         if self.game_manager.player is not None and self.online_manager is not None:
             _ = self.online_manager.update(
@@ -74,7 +144,8 @@ class GameScene(Scene):
             
             camera = self.game_manager.player.camera
             '''
-            camera = PositionCamera(16 * GameSettings.TILE_SIZE, 30 * GameSettings.TILE_SIZE)
+            camera = self.game_manager.player.camera
+            # camera = PositionCamera(16 * GameSettings.TILE_SIZE, 30 * GameSettings.TILE_SIZE)
             self.game_manager.current_map.draw(screen, camera)
             self.game_manager.player.draw(screen, camera)
         else:
@@ -83,7 +154,76 @@ class GameScene(Scene):
         for enemy in self.game_manager.current_enemy_trainers:
             enemy.draw(screen, camera)
 
-        self.game_manager.bag.draw(screen)
+        # self.game_manager.bag.draw(screen)
+
+        self.backpack_button.draw(screen)
+        self.setting_button.draw(screen)
+
+        if self.show_overlay != "":
+            overlay_surface = pg.Surface(screen.get_size(), pg.SRCALPHA)
+            overlay_surface.fill((0, 0, 0, 128))
+            screen.blit(overlay_surface, (0, 0))
+
+            # overlay_rect = pg.Rect(240, 135, 800, 500)
+            overlay_rect = Sprite ("UI/raw/UI_Flat_FrameMarker03a.png", (800, 500))
+            under_line = Sprite ("UI/raw/UI_Flat_BarFill01g.png", (800, 15))
+            # pg.draw.rect(screen, (255, 255, 255), overlay_rect)
+            screen.blit (overlay_rect.image, (240, 135))
+            screen.blit (under_line.image, (240, 635))
+            self.back_button.draw(screen)
+
+            if self.show_overlay == "settings":
+                font = pg.font.Font("assets/fonts/Minecraft.ttf", 50)
+                screen.blit (font.render("Settings", True, (0,0,0)), (280, 185))
+                font = pg.font.Font("assets/fonts/Minecraft.ttf", 25)
+                mute = f"Mute Sound: {'On' if sound_manager.is_muted else 'Off'}"
+                screen.blit (font.render(mute, True, (0,0,0)), (280, 300))
+                snd = f"Volume: {int(sound_manager.volume * 100)}%"
+                screen.blit (font.render(snd, True, (0,0,0)), (280, 400))
+                self.mute_checkbox.draw(screen)
+                self.volume_slider.draw(screen)
+                self.save_button.draw(screen)
+                self.load_button.draw(screen)
+                self.home_button.draw(screen)
+            
+            if self.show_overlay == "backpack":
+                start_x = 260
+                start_y = 155
+                line_height = 80
+                monsters = self.game_manager.bag._monsters_data
+                font = pg.font.Font("assets/fonts/Minecraft.ttf", 10)
+                block = Sprite ("UI/raw/UI_Flat_Banner03a.png", (300, 75))
+                for i, m in enumerate(monsters):
+                    y = start_y + i * line_height
+                    screen.blit (block.image, (start_x, y))
+                    Name = m["name"]
+                    Level = m["level"]
+                    hp = m["hp"]
+                    max_hp = m["max_hp"]
+                    Info = f"HP: {hp}/{max_hp}"
+                    Img = Sprite (m["sprite_path"], (60, 60))
+                    screen.blit (Img.image, (start_x + 15, y))
+                    screen.blit (font.render(Name, True, (0,0,0)), (start_x + 80, y + 10))
+                    Tot_rect = Sprite ("UI/raw/UI_Flat_BarFill01g.png", (150, 10))
+                    Cur_rect = Sprite ("UI/raw/UI_Flat_BarFill01a.png", (150 * hp // max_hp, 10))
+                    screen.blit (Tot_rect.image, (start_x + 80, y + 30))
+                    screen.blit (Cur_rect.image, (start_x + 80, y + 30))
+                    screen.blit (font.render(Info, True, (0,0,0)), (start_x + 80, y + 50))
+                    screen.blit (font.render(f"Level: {Level}", True, (0,0,0)), (start_x + 240, y + 30))
+
+                start_x = 640
+                start_y = 185
+                line_height = 60
+                items = self.game_manager.bag._items_data
+                for i, m in enumerate(items):
+                    y = start_y + i * line_height
+                    Name = m["name"]
+                    Count = m["count"]
+                    Img = Sprite (m["sprite_path"], (45, 45))
+                    screen.blit (Img.image, (start_x + 15, y))
+                    screen.blit (font.render(Name, True, (0,0,0)), (start_x + 70, y))
+                    screen.blit (font.render(f"x{Count}", True, (0,0,0)), (start_x + 300, y))
+
         
         if self.online_manager and self.game_manager.player:
             list_online = self.online_manager.get_list_players()

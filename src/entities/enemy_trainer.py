@@ -9,6 +9,7 @@ from src.sprites import Sprite
 from src.core import GameManager
 from src.core.services import input_manager, scene_manager
 from src.utils import GameSettings, Direction, Position, PositionCamera
+from src.scenes.battle_scene import BattleScene
 
 
 class EnemyTrainerClassification(Enum):
@@ -56,7 +57,20 @@ class EnemyTrainer(Entity):
         self._movement.update(self, dt)
         self._has_los_to_player()
         if self.detected and input_manager.key_pressed(pygame.K_SPACE):
-            pass
+            enemy_data = {
+                "trainer_name": "Enemy Trainer",
+                "monsters": [
+                    {
+                        "name": "Chilizard",
+                        "hp": 200,
+                        "max_hp": 200,
+                        "level": 2,
+                        "sprite_path": "menu_sprites/menusprite2.png"
+                    }
+                ]
+            }
+            scene_manager.register_scene("battle", BattleScene(self.game_manager, enemy_data, "battle"))
+            scene_manager.change_scene("battle")
         self.animation.update_pos(self.position)
 
     @override
@@ -85,6 +99,20 @@ class EnemyTrainer(Entity):
         '''
         TODO: Create hitbox to detect line of sight of the enemies towards the player
         '''
+
+        tx = int (self.position.x)
+        ty = int (self.position.y)
+        ts = GameSettings.TILE_SIZE
+
+        if self.los_direction == Direction.RIGHT:
+            return pygame.Rect(tx + ts, ty, ts * self.max_tile, ts)
+        if self.los_direction == Direction.LEFT:
+            return pygame.Rect(tx - ts * self.max_tiles, ty, ts * self.max_tiles, ts)
+        if self.los_direction == Direction.DOWN:
+            return pygame.Rect(tx, ty + ts, ts, ts * self.max_tiles)
+        if self.los_direction == Direction.UP:
+            return pygame.Rect(tx, ty - ts * self.max_tiles, ts, ts * self.max_tiles)
+
         return None
 
     def _has_los_to_player(self) -> None:
@@ -100,7 +128,9 @@ class EnemyTrainer(Entity):
         TODO: Implement line of sight detection
         If it's detected, set self.detected to True
         '''
-        self.detected = False
+        player_rect = pygame.Rect(int(player.position.x), int(player.position.y), GameSettings.TILE_SIZE, GameSettings.TILE_SIZE)
+
+        self.detected = los_rect.colliderect(player_rect)
 
     @classmethod
     @override

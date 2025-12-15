@@ -28,6 +28,7 @@ class Map:
         self._render_all_layers(self._surface)
         # Prebake the collision map
         self._collision_map = self._create_collision_map()
+        self._bush_map = self._create_bush_map()
 
     def update(self, dt: float):
         return
@@ -41,11 +42,22 @@ class Map:
                 pg.draw.rect(screen, (255, 0, 0), camera.transform_rect(rect), 1)
         
     def check_collision(self, rect: pg.Rect) -> bool:
+        TS = GameSettings.TILE_SIZE
+        for r in self._collision_map:
+            if rect.colliderect (r):
+                return True
         '''
         [TODO HACKATHON 4]
         Return True if collide if rect param collide with self._collision_map
         Hint: use API colliderect and iterate each rectangle to check
         '''
+        return False
+
+    def check_bush_collision(self, rect: pg.Rect) -> bool:
+        TS = GameSettings.TILE_SIZE
+        for r in self._bush_map:
+            if rect.colliderect (r):
+                return True
         return False
         
     def check_teleport(self, pos: Position) -> Teleport | None:
@@ -53,6 +65,9 @@ class Map:
         Teleportation: Player can enter a building by walking into certain tiles defined inside saves/*.json, and the map will be changed
         Hint: Maybe there is an way to switch the map using something from src/core/managers/game_manager.py called switch_... 
         '''
+        for i in self.teleporters:
+            if pos.distance_to (i.pos) <= 32:
+                return i
         return None
 
     def _render_all_layers(self, target: pg.Surface) -> None:
@@ -73,19 +88,30 @@ class Map:
             image = pg.transform.scale(image, (GameSettings.TILE_SIZE, GameSettings.TILE_SIZE))
             target.blit(image, (x * GameSettings.TILE_SIZE, y * GameSettings.TILE_SIZE))
     
+    def _create_bush_map (self) -> list[pg.Rect]:
+        rects = []
+        for layer in self.tmxdata.visible_layers:
+            if isinstance(layer, pytmx.TiledTileLayer) and "pokemonbush" in layer.name.lower():
+                for x, y, gid in layer:
+                    if gid != 0:
+                        TS = GameSettings.TILE_SIZE
+                        rects.append (pg.Rect (x * TS, y * TS, TS, TS))
+        return rects
+    
     def _create_collision_map(self) -> list[pg.Rect]:
         rects = []
         for layer in self.tmxdata.visible_layers:
             if isinstance(layer, pytmx.TiledTileLayer) and ("collision" in layer.name.lower() or "house" in layer.name.lower()):
                 for x, y, gid in layer:
                     if gid != 0:
+                        TS = GameSettings.TILE_SIZE
+                        rects.append (pg.Rect (x * TS, y * TS, TS, TS))
                         '''
                         [TODO HACKATHON 4]
                         rects.append(pg.Rect(...))
                         Append the collision rectangle to the rects[] array
                         Remember scale the rectangle with the TILE_SIZE from settings
                         '''
-                        pass
         return rects
 
     @classmethod

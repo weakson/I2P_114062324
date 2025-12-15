@@ -17,12 +17,14 @@ while True:
         if event.type == pygame.QUIT:
             pygame.quit()
     
-    pygame.time.wait(10)
+    pygame.time.wait(100)
     screen.fill((0, 255, 0))
+    pygame.display.flip()
     '''TODO: Flip Display'''
     
-    pygame.time.wait(10)
+    pygame.time.wait(100)
     screen.fill((255, 0, 0))
+    pygame.display.flip()
     '''TODO: Flip Display'''
          
          
