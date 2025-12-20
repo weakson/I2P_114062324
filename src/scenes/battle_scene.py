@@ -38,6 +38,22 @@ class BattleScene(Scene):
             660, 600, 120, 50,
             self._attempt_run
         )
+        # Potion buttons (available in battle)
+        self.potion_hp_button = Button(
+            "UI/raw/UI_Flat_Button01a_4.png", "UI/raw/UI_Flat_Button01a_1.png",
+            340, 600, 120, 50,
+            self._use_potion_hp
+        )
+        self.potion_atk_button = Button(
+            "UI/raw/UI_Flat_Button01a_4.png", "UI/raw/UI_Flat_Button01a_1.png",
+            200, 600, 120, 50,
+            self._use_potion_atk
+        )
+        self.potion_weaken_button = Button(
+            "UI/raw/UI_Flat_Button01a_4.png", "UI/raw/UI_Flat_Button01a_1.png",
+            80, 600, 120, 50,
+            self._use_potion_weaken
+        )
         self.menu_options = ["Attack", "Run"]
         self.menu_index = 0
 
@@ -155,6 +171,10 @@ class BattleScene(Scene):
         dt = pg.time.Clock().tick(60) / 1000.0
         self.attack_button.update (dt)
         self.run_button.update (dt)
+        # update potion buttons so they can be used multiple times during player turn
+        self.potion_hp_button.update(dt)
+        self.potion_atk_button.update(dt)
+        self.potion_weaken_button.update(dt)
 
         # confirm
         # if input_manager.key_pressed(pg.K_SPACE) or input_manager.key_pressed(pg.K_RETURN):
@@ -203,6 +223,46 @@ class BattleScene(Scene):
         self.message_timer = 1.0
         self.state = "result"
 
+    # ---------- Potion actions (battle-only, unlimited uses during player's turn) ----------
+    def _use_potion_hp(self):
+        # heal player monster by 10 hp (up to max); does not consume items in bag (unlimited in-battle)
+        if self.state != "player_turn":
+            return
+        if not self.player_monster:
+            return
+        cur = int(self.player_monster.get("hp", 0))
+        max_hp = int(self.player_monster.get("max_hp", cur))
+        if cur >= max_hp:
+            self.message = "HP is already full"
+            self.message_timer = 0.6
+            return
+        heal = min(10, max_hp - cur)
+        self.player_monster["hp"] = cur + heal
+        self.message = f"{self.player_monster.get('name','')} healed {heal} HP"
+        self.message_timer = 0.6
+
+    def _use_potion_atk(self):
+        # permanently increase player monster atk by +10 for this battle (can stack)
+        if self.state != "player_turn":
+            return
+        if not self.player_monster:
+            return
+        self.player_monster["atk"] = int(self.player_monster.get("atk", 0)) + 10
+        self.message = f"{self.player_monster.get('name','')} ATK increased!"
+        self.message_timer = 0.6
+
+    def _use_potion_weaken(self):
+        # decrease enemy monster atk by 10 (minimum 1)
+        if self.state != "player_turn":
+            return
+        if not self.enemy_monster:
+            return
+        new_atk = max(1, int(self.enemy_monster.get("atk", 1)) - 10)
+        delta = int(self.enemy_monster.get("atk", 1)) - new_atk
+        self.enemy_monster["atk"] = new_atk
+        self.message = f"Enemy ATK -{delta}!"
+        self.message_timer = 0.6
+
     def _update_enemy_turn(self):
         # enemy attacks immediately
         if self._action_in_progress:
@@ -241,6 +301,13 @@ class BattleScene(Scene):
             self.run_button.draw (screen)
             screen.blit (Font.render ("Attack", True, (0, 0, 0)), (525, 615)) # (500, 600) 120 * 50
             screen.blit (Font.render ("Escape", True, (0, 0, 0)), (685, 615))
+            # draw potion buttons and labels
+            self.potion_hp_button.draw(screen)
+            self.potion_atk_button.draw(screen)
+            self.potion_weaken_button.draw(screen)
+            screen.blit(Font.render("Heal", True, (0, 0, 0)), (360, 615))
+            screen.blit(Font.render("ATK+", True, (0, 0, 0)), (220, 615))
+            screen.blit(Font.render("Weaken", True, (0, 0, 0)), (100, 615))
 
         # enemy area: right-top (shifted slightly left)
         enemy_x = width - 420

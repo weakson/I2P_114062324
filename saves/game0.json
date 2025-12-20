@@ -67,6 +67,8 @@
     ],
     "items": [
       { "name": "Potion",      "count": 5,  "sprite_path": "ingame_ui/potion.png" },
+      { "name": "Atk Potion",  "count": 3,  "sprite_path": "ingame_ui/atk_potion.png" },
+      { "name": "Weaken Potion","count": 3,  "sprite_path": "ingame_ui/weak_potion.png" },
       { "name": "Coins",       "count": 200,  "sprite_path": "ingame_ui/coin.png" },
       { "name": "Pokeball",    "count": 10, "sprite_path": "ingame_ui/ball.png" }
     ]

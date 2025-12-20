@@ -237,7 +237,7 @@ class GameScene(Scene):
                         b = Button(
                             "UI/raw/UI_Flat_Button01a_4.png",
                             "UI/raw/UI_Flat_Button01a_1.png",
-                            start_xm + 320, my + 20, 80, 30,
+                            start_xm + 380, my + 20, 80, 30,
                             make_target(j)
                         )
                         self._use_target_buttons.append(b)
