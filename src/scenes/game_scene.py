@@ -81,6 +81,11 @@ class GameScene(Scene):
             x=285, y=450, width=400, height=20, min_value=0, max_value=100, value=70,
             on_press=lambda v: sound_manager.set_volume(v / 100.0)
         )
+        self.map_list = {
+            "snow": Sprite("tileset/snow.png", (120, 80)),
+            "gym": Sprite("tileset/gym.png", (133, 80)),
+            "map": Sprite("tileset/map.png", (135, 80)),
+        }
         
     def _on_load_backup(self):
         new_manager = GameManager.load("saves/backup.json")
@@ -159,6 +164,8 @@ class GameScene(Scene):
             trader.draw(screen, camera)
 
         # self.game_manager.bag.draw(screen)
+
+        screen.blit (self.map_list[self.game_manager.current_map_key].image, (0, 0))
 
         self.backpack_button.draw(screen)
         self.setting_button.draw(screen)
