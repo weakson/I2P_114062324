@@ -9,8 +9,10 @@ from src.core import GameManager, OnlineManager
 from src.utils import Logger, PositionCamera, GameSettings, Position
 from src.core.services import sound_manager, scene_manager
 from src.sprites import Sprite
-from typing import override
+from src.entities.remote_player import RemotePlayer
+from typing import override, Dict, Tuple
 from src.interface.components import Button
+from src.interface.components.chat_overlay import ChatOverlay
 
 class GameScene(Scene):
     game_manager: GameManager
@@ -32,6 +34,9 @@ class GameScene(Scene):
         else:
             self.online_manager = None
         self.sprite_online = Sprite("ingame_ui/options1.png", (GameSettings.TILE_SIZE, GameSettings.TILE_SIZE))
+        # Remote players container (id -> RemotePlayer)
+        self.remote_players: dict[int, RemotePlayer] = {}
+        self._chat_bubbles: Dict[int, Tuple[str, str]] = {}
 
         px, py = GameSettings.SCREEN_WIDTH // 2, GameSettings.SCREEN_HEIGHT * 3 // 4
         self.show_overlay = ""
@@ -106,6 +111,35 @@ class GameScene(Scene):
             "gym.tmx": Sprite("tileset/gym.png", (266, 160)),
             "map.tmx": Sprite("tileset/map.png", (270, 160)),
         }
+        self._chat_overlay = ChatOverlay(
+            # send_callback=lambda txt: self.online_manager.send_chat_(txt) if self.online_manager else False,
+            # get_messages=lambda n: self.online_manager.get_recent_chat(n) if self.online_manager else [],
+            send_callback=self._send_chat,
+            get_messages=self._get_messages,
+        )
+
+    def _send_chat(self, txt: str) -> bool:
+        try:
+            if self.online_manager:
+                return self.online_manager.send_chat(txt)
+            # offline: show locally as a bubble and return True so input clears
+            pid = 0
+            self._chat_bubbles[pid] = (txt, time.monotonic() + 5.0)
+            return True
+        except Exception:
+            return False
+
+    def _get_messages(self, n: int) -> list[dict]:
+        if self.online_manager:
+            try:
+                return self.online_manager.get_recent_chat(n)
+            except Exception:
+                return []
+        # offline: synthesize simple message dicts from current local bubbles
+        msgs = []
+        for pid, (text, _) in list(self._chat_bubbles.items()):
+            msgs.append({"id": 0, "from": pid, "text": text})
+        return msgs[-n:]
         
     def _on_load_backup(self):
         new_manager = GameManager.load("saves/backup.json")
@@ -120,6 +154,7 @@ class GameScene(Scene):
         
     @override
     def exit(self) -> None:
+        # Stop online manager if exists
         if self.online_manager:
             self.online_manager.exit()
         
@@ -131,6 +166,7 @@ class GameScene(Scene):
         # Update player and other data
         if self.game_manager.player:
             self.game_manager.player.update(dt)
+        pos = self.game_manager.player.position
         for enemy in self.game_manager.current_enemy_trainers:
             enemy.update(dt)
         for trader in self.game_manager.current_traders:
@@ -158,12 +194,76 @@ class GameScene(Scene):
             self.tran_gym_button.update (dt)
             self.tran_snow_button.update (dt)
         
+        # TODO: UPDATE CHAT OVERLAY:
+
+        if self._chat_overlay:
+            # if self.input_manager.key_down(pg.K_t) and self.input_manager.key_down(pg.K_LCTRL):
+            # if pg.key.get_pressed()[pg.K_t] and pg.key.get_pressed()[pg.K_LCTRL]:
+            if pg.key.get_pressed()[pg.K_t]:
+                self._chat_overlay.open()
+            self._chat_overlay.update(dt)
+        # Update chat bubbles from recent messages
+
+        # This part's for the chatting feature, we've made it for you.
+        if self.online_manager:
+            try:
+                msgs = self.online_manager.get_recent_chat(50)
+                max_id = self._last_chat_id_seen
+                now = time.monotonic()
+                for m in msgs:
+                    mid = int(m.get("id", 0))
+                    if mid <= self._last_chat_id_seen:
+                        continue
+                    sender = int(m.get("from", -1))
+                    text = str(m.get("text", ""))
+                    if sender >= 0 and text:
+                        self._chat_bubbles[sender] = (text, now + 5.0)
+                    if mid > max_id:
+                        max_id = mid
+                self._last_chat_id_seen = max_id
+            except Exception:
+                pass
+
         if self.game_manager.player is not None and self.online_manager is not None:
+            # send local player position to server
             _ = self.online_manager.update(
-                self.game_manager.player.position.x, 
+                self.game_manager.player.position.x,
                 self.game_manager.player.position.y,
                 self.game_manager.current_map.path_name
             )
+
+            # synchronize remote players list (thread-safe read)
+            try:
+                list_online = self.online_manager.get_list_players()
+            except Exception:
+                list_online = []
+
+            seen_ids: set[int] = set()
+            for p in list_online:
+                pid = int(p.get("id")) if p.get("id") is not None else None
+                if pid is None:
+                    continue
+                # only consider players on the same map
+                if p.get("map") != self.game_manager.current_map.path_name:
+                    continue
+                # skip ourselves
+                if self.online_manager.player_id == pid:
+                    continue
+                seen_ids.add(pid)
+                if pid not in self.remote_players:
+                    self.remote_players[pid] = RemotePlayer(pid, float(p.get("x", 0)), float(p.get("y", 0)))
+                else:
+                    self.remote_players[pid].target_position = Position(float(p.get("x", 0)), float(p.get("y", 0)))
+                # advance remote player's internal update for smoothing
+                try:
+                    self.remote_players[pid].update(dt)
+                except Exception:
+                    pass
+
+            # remove disconnected or disappeared remotes
+            for rid in list(self.remote_players.keys()):
+                if rid not in seen_ids:
+                    del self.remote_players[rid]
         
     @override
     def draw(self, screen: pg.Surface):        
@@ -189,6 +289,8 @@ class GameScene(Scene):
             trader.draw(screen, camera)
 
         # self.game_manager.bag.draw(screen)
+        if self._chat_overlay:
+            self._chat_overlay.draw(screen)
 
         screen.blit (self.map_list[self.game_manager.current_map_key].image, (0, 0))
 
@@ -271,11 +373,99 @@ class GameScene(Scene):
                     screen.blit (font.render(f"x{Count}", True, (0,0,0)), (start_x + 300, y))
 
         
-        if self.online_manager and self.game_manager.player:
-            list_online = self.online_manager.get_list_players()
-            for player in list_online:
-                if player["map"] == self.game_manager.current_map.path_name:
-                    cam = self.game_manager.player.camera
-                    pos = cam.transform_position_as_position(Position(player["x"], player["y"]))
-                    self.sprite_online.update_pos(pos)
-                    self.sprite_online.draw(screen)
+        # draw remote players
+        if self.remote_players and self.game_manager.player:
+            for rp in self.remote_players.values():
+                try:
+                    rp.draw(screen, camera)
+                except Exception:
+                    pass
+
+            try:
+                self._draw_chat_bubbles(screen)
+            except Exception:
+                pass
+
+    def _draw_chat_bubbles(self, screen: pg.Surface, camera: PositionCamera) -> None:
+            # Note: this function was moved into the class scope by patching.
+            if not self.online_manager:
+                return
+
+            # REMOVE EXPIRED BUBBLES
+            now = time.monotonic()
+            expired = [pid for pid, (_, ts) in list(self._chat_bubbles.items()) if ts <= now]
+            for pid in expired:
+                try:
+                    del self._chat_bubbles[pid]
+                except KeyError:
+                    pass
+            if not self._chat_bubbles:
+                return
+
+            # determine local player id if available
+            local_pid = self.online_manager.player_id if self.online_manager else None
+
+            # prepare font
+            try:
+                font = pg.font.Font("assets/fonts/Minecraft.ttf", 14)
+            except Exception:
+                font = pg.font.Font(None, 14)
+
+            # draw bubbles for each stored message
+            for pid, (text, _) in list(self._chat_bubbles.items()):
+                # find world position for pid
+                world_pos = None
+                if pid == local_pid:
+                    if self.game_manager.player:
+                        world_pos = self.game_manager.player.position
+                else:
+                    rp = self.remote_players.get(pid)
+                    if rp:
+                        world_pos = rp.position
+                    else:
+                        # fallback to online_manager listing
+                        try:
+                            lst = self.online_manager.get_list_players()
+                            entry = next((e for e in lst if int(e.get("id", -1)) == pid), None)
+                            if entry and entry.get("map") == self.game_manager.current_map.path_name:
+                                world_pos = Position(float(entry.get("x", 0)), float(entry.get("y", 0)))
+                        except Exception:
+                            world_pos = None
+
+                if world_pos is None:
+                    continue
+
+                # draw the bubble above the player's head
+                try:
+                    self._draw_chat_bubble_for_pos(screen, camera, world_pos, text, font)
+                except Exception:
+                    pass
+
+    def _draw_chat_bubble_for_pos(self, screen: pg.Surface, camera: PositionCamera, world_pos: Position, text: str, font: pg.font.Font):
+        # Convert world position to screen position
+        screen_pos = camera.transform_position_as_position(world_pos)
+        # place bubble a bit above the player sprite
+        offset_y = GameSettings.TILE_SIZE + 8
+        x = int(screen_pos.x)
+        y = int(screen_pos.y) - offset_y
+
+        # render text
+        txt_surf = font.render(text, True, (0, 0, 0))
+        pad = 6
+        w = txt_surf.get_width() + pad * 2
+        h = txt_surf.get_height() + pad * 2
+
+        # center bubble horizontally on player
+        bx = x - w // 2
+        by = y - h
+
+        # create a semi-transparent surface for bubble
+        surf = pg.Surface((w, h), pg.SRCALPHA)
+        surf.fill((255, 255, 255, 220))
+        # draw border
+        pg.draw.rect(surf, (0, 0, 0, 200), surf.get_rect(), 1)
+        # blit text onto bubble surface
+        surf.blit(txt_surf, (pad, pad))
+
+        # blit bubble to screen
+        screen.blit(surf, (bx, by))

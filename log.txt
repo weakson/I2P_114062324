@@ -15238,3 +15238,1498 @@
 [16:12:55] [INFO] Loading sound: RBY 103 Pallet Town.ogg
 [16:12:56] [INFO] Loading image: UI/raw/UI_Flat_FrameMarker03a.png
 [16:12:56] [INFO] Loading image: UI/raw/UI_Flat_BarFill01g.png
+[16:56:03] [INFO] Initializing SceneManager
+[16:56:03] [INFO] Initializing Engine
+[16:56:03] [INFO] Loading image: backgrounds/background1.png
+[16:56:03] [INFO] Loading image: UI/button_play.png
+[16:56:03] [INFO] Loading image: UI/button_play_hover.png
+[16:56:03] [INFO] Loading image: UI/button_setting.png
+[16:56:03] [INFO] Loading image: UI/button_setting_hover.png
+[16:56:03] [INFO] Loading maps
+[16:56:03] [INFO] Loading enemy trainers
+[16:56:03] [INFO] Loading image: character/ow7.png
+[16:56:03] [INFO] Loading image: exclamation.png
+[16:56:03] [INFO] Loading traders
+[16:56:03] [INFO] Loading image: character/ow3.png
+[16:56:03] [INFO] Loading image: ingame_ui/coin.png
+[16:56:03] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[16:56:03] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[16:56:03] [INFO] Loading image: UI/button_shop.png
+[16:56:03] [INFO] Loading image: UI/button_shop_hover.png
+[16:56:03] [INFO] Loading Player
+[16:56:03] [INFO] Loading image: character/ow1.png
+[16:56:03] [INFO] Loading bag
+[16:56:03] [INFO] OnlineManager initialized
+[16:56:03] [INFO] Loading image: ingame_ui/options1.png
+[16:56:03] [INFO] Loading image: UI/button_backpack.png
+[16:56:03] [INFO] Loading image: UI/button_backpack_hover.png
+[16:56:03] [INFO] Loading image: UI/button_x.png
+[16:56:03] [INFO] Loading image: UI/button_x_hover.png
+[16:56:03] [INFO] Loading image: UI/button_save.png
+[16:56:03] [INFO] Loading image: UI/button_save_hover.png
+[16:56:03] [INFO] Loading image: UI/button_load.png
+[16:56:03] [INFO] Loading image: UI/button_load_hover.png
+[16:56:03] [INFO] Loading image: UI/button_back.png
+[16:56:03] [INFO] Loading image: UI/button_back_hover.png
+[16:56:03] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[16:56:03] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[16:56:03] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[16:56:03] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[16:56:03] [INFO] Loading image: tileset/snow.png
+[16:56:03] [INFO] Loading image: tileset/gym.png
+[16:56:03] [INFO] Loading image: tileset/map.png
+[16:56:03] [INFO] Loading image: backgrounds/background2.png
+[16:56:03] [INFO] Changing scene to 'menu'
+[16:56:03] [INFO] Running the Game Loop ...
+[16:56:03] [INFO] Entering menu scene
+[16:56:03] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[16:56:05] [INFO] Changing scene to 'game'
+[16:56:05] [INFO] Entering game scene
+[16:56:05] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[16:56:31] [INFO] Initializing SceneManager
+[16:56:31] [INFO] Initializing Engine
+[16:56:31] [INFO] Loading image: backgrounds/background1.png
+[16:56:31] [INFO] Loading image: UI/button_play.png
+[16:56:31] [INFO] Loading image: UI/button_play_hover.png
+[16:56:31] [INFO] Loading image: UI/button_setting.png
+[16:56:31] [INFO] Loading image: UI/button_setting_hover.png
+[16:56:31] [INFO] Loading maps
+[16:56:31] [INFO] Loading enemy trainers
+[16:56:31] [INFO] Loading image: character/ow7.png
+[16:56:31] [INFO] Loading image: exclamation.png
+[16:56:31] [INFO] Loading traders
+[16:56:31] [INFO] Loading image: character/ow3.png
+[16:56:31] [INFO] Loading image: ingame_ui/coin.png
+[16:56:31] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[16:56:31] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[16:56:31] [INFO] Loading image: UI/button_shop.png
+[16:56:31] [INFO] Loading image: UI/button_shop_hover.png
+[16:56:31] [INFO] Loading Player
+[16:56:31] [INFO] Loading image: character/ow1.png
+[16:56:31] [INFO] Loading bag
+[16:56:31] [INFO] OnlineManager initialized
+[16:56:31] [INFO] Loading image: ingame_ui/options1.png
+[16:56:31] [INFO] Loading image: UI/button_backpack.png
+[16:56:31] [INFO] Loading image: UI/button_backpack_hover.png
+[16:56:31] [INFO] Loading image: UI/button_x.png
+[16:56:31] [INFO] Loading image: UI/button_x_hover.png
+[16:56:31] [INFO] Loading image: UI/button_save.png
+[16:56:31] [INFO] Loading image: UI/button_save_hover.png
+[16:56:31] [INFO] Loading image: UI/button_load.png
+[16:56:31] [INFO] Loading image: UI/button_load_hover.png
+[16:56:31] [INFO] Loading image: UI/button_back.png
+[16:56:31] [INFO] Loading image: UI/button_back_hover.png
+[16:56:31] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[16:56:31] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[16:56:31] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[16:56:31] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[16:56:31] [INFO] Loading image: tileset/snow.png
+[16:56:31] [INFO] Loading image: tileset/gym.png
+[16:56:31] [INFO] Loading image: tileset/map.png
+[16:56:31] [INFO] Loading image: backgrounds/background2.png
+[16:56:31] [INFO] Changing scene to 'menu'
+[16:56:31] [INFO] Running the Game Loop ...
+[16:56:31] [INFO] Entering menu scene
+[16:56:31] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[16:56:32] [INFO] Changing scene to 'game'
+[16:56:32] [INFO] Entering game scene
+[16:56:32] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[16:56:32] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[16:56:34] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[16:56:36] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 4.0s
+[16:56:41] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 8.0s
+[16:56:41] [INFO] Loading image: UI/raw/UI_Flat_FrameMarker03a.png
+[16:56:41] [INFO] Loading image: UI/raw/UI_Flat_BarFill01g.png
+[16:56:41] [INFO] Loading image: UI/raw/UI_Flat_Banner03a.png
+[16:58:48] [INFO] Initializing SceneManager
+[16:58:48] [INFO] Initializing Engine
+[16:58:48] [INFO] Loading image: backgrounds/background1.png
+[16:58:48] [INFO] Loading image: UI/button_play.png
+[16:58:48] [INFO] Loading image: UI/button_play_hover.png
+[16:58:48] [INFO] Loading image: UI/button_setting.png
+[16:58:48] [INFO] Loading image: UI/button_setting_hover.png
+[16:58:48] [INFO] Loading maps
+[16:58:48] [INFO] Loading enemy trainers
+[16:58:48] [INFO] Loading image: character/ow7.png
+[16:58:48] [INFO] Loading image: exclamation.png
+[16:58:48] [INFO] Loading traders
+[16:58:48] [INFO] Loading image: character/ow3.png
+[16:58:48] [INFO] Loading image: ingame_ui/coin.png
+[16:58:48] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[16:58:48] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[16:58:48] [INFO] Loading image: UI/button_shop.png
+[16:58:48] [INFO] Loading image: UI/button_shop_hover.png
+[16:58:48] [INFO] Loading Player
+[16:58:48] [INFO] Loading image: character/ow1.png
+[16:58:48] [INFO] Loading bag
+[16:58:48] [INFO] OnlineManager initialized
+[16:58:48] [INFO] Loading image: ingame_ui/options1.png
+[16:58:48] [INFO] Loading image: UI/button_backpack.png
+[16:58:48] [INFO] Loading image: UI/button_backpack_hover.png
+[16:58:48] [INFO] Loading image: UI/button_x.png
+[16:58:48] [INFO] Loading image: UI/button_x_hover.png
+[16:58:48] [INFO] Loading image: UI/button_save.png
+[16:58:48] [INFO] Loading image: UI/button_save_hover.png
+[16:58:48] [INFO] Loading image: UI/button_load.png
+[16:58:48] [INFO] Loading image: UI/button_load_hover.png
+[16:58:48] [INFO] Loading image: UI/button_back.png
+[16:58:48] [INFO] Loading image: UI/button_back_hover.png
+[16:58:48] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[16:58:48] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[16:58:48] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[16:58:48] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[16:58:48] [INFO] Loading image: tileset/snow.png
+[16:58:48] [INFO] Loading image: tileset/gym.png
+[16:58:48] [INFO] Loading image: tileset/map.png
+[16:58:48] [INFO] Loading image: backgrounds/background2.png
+[16:58:48] [INFO] Changing scene to 'menu'
+[16:58:48] [INFO] Running the Game Loop ...
+[16:58:48] [INFO] Entering menu scene
+[16:58:48] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[16:58:49] [INFO] Changing scene to 'game'
+[16:58:49] [INFO] Entering game scene
+[16:58:49] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[16:58:50] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[16:58:51] [INFO] Loading image: UI/raw/UI_Flat_FrameMarker03a.png
+[16:58:51] [INFO] Loading image: UI/raw/UI_Flat_BarFill01g.png
+[16:58:51] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[16:58:54] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 4.0s
+[16:58:58] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 8.0s
+[16:59:07] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 16.0s
+[16:59:23] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 30.0s
+[18:00:37] [INFO] Initializing SceneManager
+[18:01:36] [INFO] Initializing SceneManager
+[18:01:56] [INFO] Initializing SceneManager
+[18:01:56] [INFO] Initializing Engine
+[18:01:56] [INFO] Loading image: backgrounds/background1.png
+[18:01:56] [INFO] Loading image: UI/button_play.png
+[18:01:56] [INFO] Loading image: UI/button_play_hover.png
+[18:01:56] [INFO] Loading image: UI/button_setting.png
+[18:01:56] [INFO] Loading image: UI/button_setting_hover.png
+[18:01:56] [INFO] Loading maps
+[18:01:57] [INFO] Loading enemy trainers
+[18:01:57] [INFO] Loading image: character/ow7.png
+[18:01:57] [INFO] Loading image: exclamation.png
+[18:01:57] [INFO] Loading traders
+[18:01:57] [INFO] Loading image: character/ow3.png
+[18:01:57] [INFO] Loading image: ingame_ui/coin.png
+[18:01:57] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[18:01:57] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[18:01:57] [INFO] Loading image: UI/button_shop.png
+[18:01:57] [INFO] Loading image: UI/button_shop_hover.png
+[18:01:57] [INFO] Loading Player
+[18:01:57] [INFO] Loading image: character/ow1.png
+[18:01:57] [INFO] Loading bag
+[18:01:57] [INFO] OnlineManager initialized
+[18:01:57] [INFO] Loading image: ingame_ui/options1.png
+[18:01:57] [INFO] Loading image: UI/button_backpack.png
+[18:01:57] [INFO] Loading image: UI/button_backpack_hover.png
+[18:01:57] [INFO] Loading image: UI/button_x.png
+[18:01:57] [INFO] Loading image: UI/button_x_hover.png
+[18:01:57] [INFO] Loading image: UI/button_save.png
+[18:01:57] [INFO] Loading image: UI/button_save_hover.png
+[18:01:57] [INFO] Loading image: UI/button_load.png
+[18:01:57] [INFO] Loading image: UI/button_load_hover.png
+[18:01:57] [INFO] Loading image: UI/button_back.png
+[18:01:57] [INFO] Loading image: UI/button_back_hover.png
+[18:01:57] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[18:01:57] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[18:01:57] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[18:01:57] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[18:01:57] [INFO] Loading image: tileset/snow.png
+[18:01:57] [INFO] Loading image: tileset/gym.png
+[18:01:57] [INFO] Loading image: tileset/map.png
+[18:01:57] [INFO] Loading image: backgrounds/background2.png
+[18:01:57] [INFO] Changing scene to 'menu'
+[18:01:57] [INFO] Running the Game Loop ...
+[18:01:57] [INFO] Entering menu scene
+[18:01:57] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[18:01:58] [INFO] Changing scene to 'game'
+[18:01:58] [INFO] Entering game scene
+[18:01:58] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[18:01:58] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[18:02:00] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[18:02:02] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 4.0s
+[18:02:07] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 8.0s
+[18:02:13] [INFO] Initializing SceneManager
+[18:02:13] [INFO] Initializing Engine
+[18:02:13] [INFO] Loading image: backgrounds/background1.png
+[18:02:13] [INFO] Loading image: UI/button_play.png
+[18:02:13] [INFO] Loading image: UI/button_play_hover.png
+[18:02:13] [INFO] Loading image: UI/button_setting.png
+[18:02:13] [INFO] Loading image: UI/button_setting_hover.png
+[18:02:13] [INFO] Loading maps
+[18:02:14] [INFO] Loading enemy trainers
+[18:02:14] [INFO] Loading image: character/ow7.png
+[18:02:14] [INFO] Loading image: exclamation.png
+[18:02:14] [INFO] Loading traders
+[18:02:14] [INFO] Loading image: character/ow3.png
+[18:02:14] [INFO] Loading image: ingame_ui/coin.png
+[18:02:14] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[18:02:14] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[18:02:14] [INFO] Loading image: UI/button_shop.png
+[18:02:14] [INFO] Loading image: UI/button_shop_hover.png
+[18:02:14] [INFO] Loading Player
+[18:02:14] [INFO] Loading image: character/ow1.png
+[18:02:14] [INFO] Loading bag
+[18:02:14] [INFO] OnlineManager initialized
+[18:02:14] [INFO] Loading image: ingame_ui/options1.png
+[18:02:14] [INFO] Loading image: UI/button_backpack.png
+[18:02:14] [INFO] Loading image: UI/button_backpack_hover.png
+[18:02:14] [INFO] Loading image: UI/button_x.png
+[18:02:14] [INFO] Loading image: UI/button_x_hover.png
+[18:02:14] [INFO] Loading image: UI/button_save.png
+[18:02:14] [INFO] Loading image: UI/button_save_hover.png
+[18:02:14] [INFO] Loading image: UI/button_load.png
+[18:02:14] [INFO] Loading image: UI/button_load_hover.png
+[18:02:14] [INFO] Loading image: UI/button_back.png
+[18:02:14] [INFO] Loading image: UI/button_back_hover.png
+[18:02:14] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[18:02:14] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[18:02:14] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[18:02:14] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[18:02:14] [INFO] Loading image: tileset/snow.png
+[18:02:14] [INFO] Loading image: tileset/gym.png
+[18:02:14] [INFO] Loading image: tileset/map.png
+[18:02:14] [INFO] Loading image: backgrounds/background2.png
+[18:02:14] [INFO] Changing scene to 'menu'
+[18:02:14] [INFO] Running the Game Loop ...
+[18:02:14] [INFO] Entering menu scene
+[18:02:14] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[18:02:15] [INFO] Changing scene to 'game'
+[18:02:15] [INFO] Entering game scene
+[18:02:15] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[18:02:15] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[18:02:15] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 16.0s
+[18:02:17] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[18:02:19] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 4.0s
+[18:02:24] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 8.0s
+[18:02:32] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 30.0s
+[18:02:32] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 16.0s
+[18:16:43] [INFO] Initializing SceneManager
+[18:16:43] [INFO] Initializing Engine
+[18:16:43] [INFO] Loading image: backgrounds/background1.png
+[18:16:43] [INFO] Loading image: UI/button_play.png
+[18:16:43] [INFO] Loading image: UI/button_play_hover.png
+[18:16:43] [INFO] Loading image: UI/button_setting.png
+[18:16:43] [INFO] Loading image: UI/button_setting_hover.png
+[18:16:43] [INFO] Loading maps
+[18:16:43] [INFO] Loading enemy trainers
+[18:16:43] [INFO] Loading image: character/ow7.png
+[18:16:43] [INFO] Loading image: exclamation.png
+[18:16:43] [INFO] Loading traders
+[18:16:43] [INFO] Loading image: character/ow3.png
+[18:16:43] [INFO] Loading image: ingame_ui/coin.png
+[18:16:43] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[18:16:43] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[18:16:43] [INFO] Loading image: UI/button_shop.png
+[18:16:43] [INFO] Loading image: UI/button_shop_hover.png
+[18:16:43] [INFO] Loading Player
+[18:16:43] [INFO] Loading image: character/ow1.png
+[18:16:43] [INFO] Loading bag
+[18:16:43] [INFO] OnlineManager initialized
+[18:16:43] [INFO] Loading image: ingame_ui/options1.png
+[18:16:43] [INFO] Loading image: UI/button_backpack.png
+[18:16:43] [INFO] Loading image: UI/button_backpack_hover.png
+[18:16:43] [INFO] Loading image: UI/button_x.png
+[18:16:43] [INFO] Loading image: UI/button_x_hover.png
+[18:16:43] [INFO] Loading image: UI/button_save.png
+[18:16:43] [INFO] Loading image: UI/button_save_hover.png
+[18:16:43] [INFO] Loading image: UI/button_load.png
+[18:16:43] [INFO] Loading image: UI/button_load_hover.png
+[18:16:43] [INFO] Loading image: UI/button_back.png
+[18:16:43] [INFO] Loading image: UI/button_back_hover.png
+[18:16:43] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[18:16:43] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[18:16:43] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[18:16:43] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[18:16:43] [INFO] Loading image: tileset/snow.png
+[18:16:43] [INFO] Loading image: tileset/gym.png
+[18:16:43] [INFO] Loading image: tileset/map.png
+[18:16:43] [INFO] Loading image: backgrounds/background2.png
+[18:16:43] [INFO] Changing scene to 'menu'
+[18:16:43] [INFO] Running the Game Loop ...
+[18:16:43] [INFO] Entering menu scene
+[18:16:43] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[18:16:45] [INFO] Changing scene to 'game'
+[18:16:45] [INFO] Entering game scene
+[18:16:45] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[18:16:45] [INFO] WebSocket connected
+[18:16:45] [INFO] OnlineManager registered with id=0
+[18:17:11] [INFO] Initializing SceneManager
+[18:17:11] [INFO] Initializing Engine
+[18:17:11] [INFO] Loading image: backgrounds/background1.png
+[18:17:11] [INFO] Loading image: UI/button_play.png
+[18:17:11] [INFO] Loading image: UI/button_play_hover.png
+[18:17:11] [INFO] Loading image: UI/button_setting.png
+[18:17:11] [INFO] Loading image: UI/button_setting_hover.png
+[18:17:11] [INFO] Loading maps
+[18:17:11] [INFO] Loading enemy trainers
+[18:17:11] [INFO] Loading image: character/ow7.png
+[18:17:11] [INFO] Loading image: exclamation.png
+[18:17:11] [INFO] Loading traders
+[18:17:11] [INFO] Loading image: character/ow3.png
+[18:17:11] [INFO] Loading image: ingame_ui/coin.png
+[18:17:11] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[18:17:11] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[18:17:11] [INFO] Loading image: UI/button_shop.png
+[18:17:11] [INFO] Loading image: UI/button_shop_hover.png
+[18:17:11] [INFO] Loading Player
+[18:17:11] [INFO] Loading image: character/ow1.png
+[18:17:11] [INFO] Loading bag
+[18:17:11] [INFO] OnlineManager initialized
+[18:17:11] [INFO] Loading image: ingame_ui/options1.png
+[18:17:11] [INFO] Loading image: UI/button_backpack.png
+[18:17:11] [INFO] Loading image: UI/button_backpack_hover.png
+[18:17:11] [INFO] Loading image: UI/button_x.png
+[18:17:11] [INFO] Loading image: UI/button_x_hover.png
+[18:17:11] [INFO] Loading image: UI/button_save.png
+[18:17:11] [INFO] Loading image: UI/button_save_hover.png
+[18:17:11] [INFO] Loading image: UI/button_load.png
+[18:17:11] [INFO] Loading image: UI/button_load_hover.png
+[18:17:11] [INFO] Loading image: UI/button_back.png
+[18:17:11] [INFO] Loading image: UI/button_back_hover.png
+[18:17:11] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[18:17:11] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[18:17:11] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[18:17:11] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[18:17:11] [INFO] Loading image: tileset/snow.png
+[18:17:11] [INFO] Loading image: tileset/gym.png
+[18:17:11] [INFO] Loading image: tileset/map.png
+[18:17:11] [INFO] Loading image: backgrounds/background2.png
+[18:17:11] [INFO] Changing scene to 'menu'
+[18:17:11] [INFO] Running the Game Loop ...
+[18:17:11] [INFO] Entering menu scene
+[18:17:11] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[18:17:12] [INFO] Changing scene to 'game'
+[18:17:12] [INFO] Entering game scene
+[18:17:12] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[18:17:12] [INFO] WebSocket connected
+[18:17:12] [INFO] OnlineManager registered with id=1
+[18:45:43] [INFO] Initializing SceneManager
+[18:45:43] [INFO] Initializing Engine
+[18:45:44] [INFO] Loading image: backgrounds/background1.png
+[18:45:44] [INFO] Loading image: UI/button_play.png
+[18:45:44] [INFO] Loading image: UI/button_play_hover.png
+[18:45:44] [INFO] Loading image: UI/button_setting.png
+[18:45:44] [INFO] Loading image: UI/button_setting_hover.png
+[18:45:44] [INFO] Loading maps
+[18:45:44] [INFO] Loading enemy trainers
+[18:45:44] [INFO] Loading image: character/ow7.png
+[18:45:44] [INFO] Loading image: exclamation.png
+[18:45:44] [INFO] Loading traders
+[18:45:44] [INFO] Loading image: character/ow3.png
+[18:45:44] [INFO] Loading image: ingame_ui/coin.png
+[18:45:44] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[18:45:44] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[18:45:44] [INFO] Loading image: UI/button_shop.png
+[18:45:44] [INFO] Loading image: UI/button_shop_hover.png
+[18:45:44] [INFO] Loading Player
+[18:45:44] [INFO] Loading image: character/ow1.png
+[18:45:44] [INFO] Loading bag
+[18:45:44] [INFO] OnlineManager initialized
+[18:45:44] [INFO] Loading image: ingame_ui/options1.png
+[18:45:44] [INFO] Loading image: UI/button_backpack.png
+[18:45:44] [INFO] Loading image: UI/button_backpack_hover.png
+[18:45:44] [INFO] Loading image: UI/button_x.png
+[18:45:44] [INFO] Loading image: UI/button_x_hover.png
+[18:45:44] [INFO] Loading image: UI/button_save.png
+[18:45:44] [INFO] Loading image: UI/button_save_hover.png
+[18:45:44] [INFO] Loading image: UI/button_load.png
+[18:45:44] [INFO] Loading image: UI/button_load_hover.png
+[18:45:44] [INFO] Loading image: UI/button_back.png
+[18:45:44] [INFO] Loading image: UI/button_back_hover.png
+[18:45:44] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[18:45:44] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[18:45:44] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[18:45:44] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[18:45:44] [INFO] Loading image: tileset/snow.png
+[18:45:44] [INFO] Loading image: tileset/gym.png
+[18:45:44] [INFO] Loading image: tileset/map.png
+[18:45:44] [INFO] Loading image: backgrounds/background2.png
+[18:45:44] [INFO] Changing scene to 'menu'
+[18:45:44] [INFO] Running the Game Loop ...
+[18:45:44] [INFO] Entering menu scene
+[18:45:44] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[18:45:49] [INFO] Initializing SceneManager
+[18:45:51] [INFO] Initializing Engine
+[18:45:51] [INFO] Loading image: backgrounds/background1.png
+[18:45:51] [INFO] Loading image: UI/button_play.png
+[18:45:51] [INFO] Loading image: UI/button_play_hover.png
+[18:45:51] [INFO] Loading image: UI/button_setting.png
+[18:45:51] [INFO] Loading image: UI/button_setting_hover.png
+[18:45:51] [INFO] Loading maps
+[18:45:51] [INFO] Loading enemy trainers
+[18:45:51] [INFO] Loading image: character/ow7.png
+[18:45:51] [INFO] Loading image: exclamation.png
+[18:45:51] [INFO] Loading traders
+[18:45:51] [INFO] Loading image: character/ow3.png
+[18:45:51] [INFO] Loading image: ingame_ui/coin.png
+[18:45:51] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[18:45:51] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[18:45:51] [INFO] Loading image: UI/button_shop.png
+[18:45:51] [INFO] Loading image: UI/button_shop_hover.png
+[18:45:51] [INFO] Loading Player
+[18:45:51] [INFO] Loading image: character/ow1.png
+[18:45:51] [INFO] Loading bag
+[18:45:51] [INFO] OnlineManager initialized
+[18:45:51] [INFO] Loading image: ingame_ui/options1.png
+[18:45:51] [INFO] Loading image: UI/button_backpack.png
+[18:45:51] [INFO] Loading image: UI/button_backpack_hover.png
+[18:45:51] [INFO] Loading image: UI/button_x.png
+[18:45:51] [INFO] Loading image: UI/button_x_hover.png
+[18:45:51] [INFO] Loading image: UI/button_save.png
+[18:45:51] [INFO] Loading image: UI/button_save_hover.png
+[18:45:51] [INFO] Loading image: UI/button_load.png
+[18:45:51] [INFO] Loading image: UI/button_load_hover.png
+[18:45:51] [INFO] Loading image: UI/button_back.png
+[18:45:51] [INFO] Loading image: UI/button_back_hover.png
+[18:45:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[18:45:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[18:45:51] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[18:45:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[18:45:51] [INFO] Loading image: tileset/snow.png
+[18:45:51] [INFO] Loading image: tileset/gym.png
+[18:45:51] [INFO] Loading image: tileset/map.png
+[18:45:51] [INFO] Loading image: backgrounds/background2.png
+[18:45:51] [INFO] Changing scene to 'menu'
+[18:45:51] [INFO] Running the Game Loop ...
+[18:45:51] [INFO] Entering menu scene
+[18:45:51] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[18:45:53] [INFO] Changing scene to 'game'
+[18:45:53] [INFO] Entering game scene
+[18:45:53] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[18:45:53] [INFO] WebSocket connected
+[18:45:53] [INFO] OnlineManager registered with id=0
+[18:45:55] [INFO] Changing scene to 'game'
+[18:45:55] [INFO] Entering game scene
+[18:45:55] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[18:45:55] [INFO] WebSocket connected
+[18:45:55] [INFO] OnlineManager registered with id=1
+[19:36:28] [INFO] Initializing SceneManager
+[19:36:28] [INFO] Initializing Engine
+[19:36:28] [INFO] Loading image: backgrounds/background1.png
+[19:36:28] [INFO] Loading image: UI/button_play.png
+[19:36:28] [INFO] Loading image: UI/button_play_hover.png
+[19:36:28] [INFO] Loading image: UI/button_setting.png
+[19:36:28] [INFO] Loading image: UI/button_setting_hover.png
+[19:36:28] [INFO] Loading maps
+[19:36:29] [INFO] Loading enemy trainers
+[19:36:29] [INFO] Loading image: character/ow7.png
+[19:36:29] [INFO] Loading image: exclamation.png
+[19:36:29] [INFO] Loading traders
+[19:36:29] [INFO] Loading image: character/ow3.png
+[19:36:29] [INFO] Loading image: ingame_ui/coin.png
+[19:36:29] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:36:29] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:36:29] [INFO] Loading image: UI/button_shop.png
+[19:36:29] [INFO] Loading image: UI/button_shop_hover.png
+[19:36:29] [INFO] Loading Player
+[19:36:29] [INFO] Loading image: character/ow1.png
+[19:36:29] [INFO] Loading bag
+[19:36:29] [INFO] OnlineManager initialized
+[19:36:29] [INFO] Loading image: ingame_ui/options1.png
+[19:36:29] [INFO] Loading image: UI/button_backpack.png
+[19:36:29] [INFO] Loading image: UI/button_backpack_hover.png
+[19:36:29] [INFO] Loading image: UI/button_x.png
+[19:36:29] [INFO] Loading image: UI/button_x_hover.png
+[19:36:29] [INFO] Loading image: UI/button_save.png
+[19:36:29] [INFO] Loading image: UI/button_save_hover.png
+[19:36:29] [INFO] Loading image: UI/button_load.png
+[19:36:29] [INFO] Loading image: UI/button_load_hover.png
+[19:36:29] [INFO] Loading image: UI/button_back.png
+[19:36:29] [INFO] Loading image: UI/button_back_hover.png
+[19:36:29] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:36:29] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:36:29] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:36:29] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:36:29] [INFO] Loading image: tileset/snow.png
+[19:36:29] [INFO] Loading image: tileset/gym.png
+[19:36:29] [INFO] Loading image: tileset/map.png
+[19:39:03] [INFO] Initializing SceneManager
+[19:39:03] [INFO] Initializing Engine
+[19:39:04] [INFO] Loading image: backgrounds/background1.png
+[19:39:04] [INFO] Loading image: UI/button_play.png
+[19:39:04] [INFO] Loading image: UI/button_play_hover.png
+[19:39:04] [INFO] Loading image: UI/button_setting.png
+[19:39:04] [INFO] Loading image: UI/button_setting_hover.png
+[19:39:04] [INFO] Loading maps
+[19:39:04] [INFO] Loading enemy trainers
+[19:39:04] [INFO] Loading image: character/ow7.png
+[19:39:04] [INFO] Loading image: exclamation.png
+[19:39:04] [INFO] Loading traders
+[19:39:04] [INFO] Loading image: character/ow3.png
+[19:39:04] [INFO] Loading image: ingame_ui/coin.png
+[19:39:04] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:39:04] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:39:04] [INFO] Loading image: UI/button_shop.png
+[19:39:04] [INFO] Loading image: UI/button_shop_hover.png
+[19:39:04] [INFO] Loading Player
+[19:39:04] [INFO] Loading image: character/ow1.png
+[19:39:04] [INFO] Loading bag
+[19:39:04] [INFO] OnlineManager initialized
+[19:39:04] [INFO] Loading image: ingame_ui/options1.png
+[19:39:04] [INFO] Loading image: UI/button_backpack.png
+[19:39:04] [INFO] Loading image: UI/button_backpack_hover.png
+[19:39:04] [INFO] Loading image: UI/button_x.png
+[19:39:04] [INFO] Loading image: UI/button_x_hover.png
+[19:39:04] [INFO] Loading image: UI/button_save.png
+[19:39:04] [INFO] Loading image: UI/button_save_hover.png
+[19:39:04] [INFO] Loading image: UI/button_load.png
+[19:39:04] [INFO] Loading image: UI/button_load_hover.png
+[19:39:04] [INFO] Loading image: UI/button_back.png
+[19:39:04] [INFO] Loading image: UI/button_back_hover.png
+[19:39:04] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:39:04] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:39:04] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:39:04] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:39:04] [INFO] Loading image: tileset/snow.png
+[19:39:04] [INFO] Loading image: tileset/gym.png
+[19:39:04] [INFO] Loading image: tileset/map.png
+[19:39:04] [INFO] Loading image: backgrounds/background2.png
+[19:39:04] [INFO] Changing scene to 'menu'
+[19:39:04] [INFO] Running the Game Loop ...
+[19:39:04] [INFO] Entering menu scene
+[19:39:04] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:39:05] [INFO] Changing scene to 'game'
+[19:39:05] [INFO] Entering game scene
+[19:39:05] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:39:05] [WARNING] WebSocket connection error: cannot schedule new futures after interpreter shutdown, reconnecting in 1.0s
+[19:39:39] [INFO] Initializing SceneManager
+[19:39:39] [INFO] Initializing Engine
+[19:39:39] [INFO] Loading image: backgrounds/background1.png
+[19:39:39] [INFO] Loading image: UI/button_play.png
+[19:39:39] [INFO] Loading image: UI/button_play_hover.png
+[19:39:39] [INFO] Loading image: UI/button_setting.png
+[19:39:39] [INFO] Loading image: UI/button_setting_hover.png
+[19:39:39] [INFO] Loading maps
+[19:39:40] [INFO] Loading enemy trainers
+[19:39:40] [INFO] Loading image: character/ow7.png
+[19:39:40] [INFO] Loading image: exclamation.png
+[19:39:40] [INFO] Loading traders
+[19:39:40] [INFO] Loading image: character/ow3.png
+[19:39:40] [INFO] Loading image: ingame_ui/coin.png
+[19:39:40] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:39:40] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:39:40] [INFO] Loading image: UI/button_shop.png
+[19:39:40] [INFO] Loading image: UI/button_shop_hover.png
+[19:39:40] [INFO] Loading Player
+[19:39:40] [INFO] Loading image: character/ow1.png
+[19:39:40] [INFO] Loading bag
+[19:39:40] [INFO] OnlineManager initialized
+[19:39:40] [INFO] Loading image: ingame_ui/options1.png
+[19:39:40] [INFO] Loading image: UI/button_backpack.png
+[19:39:40] [INFO] Loading image: UI/button_backpack_hover.png
+[19:39:40] [INFO] Loading image: UI/button_x.png
+[19:39:40] [INFO] Loading image: UI/button_x_hover.png
+[19:39:40] [INFO] Loading image: UI/button_save.png
+[19:39:40] [INFO] Loading image: UI/button_save_hover.png
+[19:39:40] [INFO] Loading image: UI/button_load.png
+[19:39:40] [INFO] Loading image: UI/button_load_hover.png
+[19:39:40] [INFO] Loading image: UI/button_back.png
+[19:39:40] [INFO] Loading image: UI/button_back_hover.png
+[19:39:40] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:39:40] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:39:40] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:39:40] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:39:40] [INFO] Loading image: tileset/snow.png
+[19:39:40] [INFO] Loading image: tileset/gym.png
+[19:39:40] [INFO] Loading image: tileset/map.png
+[19:39:40] [INFO] Loading image: backgrounds/background2.png
+[19:39:40] [INFO] Changing scene to 'menu'
+[19:39:40] [INFO] Running the Game Loop ...
+[19:39:40] [INFO] Entering menu scene
+[19:39:40] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:39:41] [INFO] Changing scene to 'game'
+[19:39:41] [INFO] Entering game scene
+[19:39:41] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:39:41] [WARNING] WebSocket connection error: cannot schedule new futures after interpreter shutdown, reconnecting in 1.0s
+[19:40:31] [INFO] Initializing SceneManager
+[19:40:31] [INFO] Initializing Engine
+[19:40:31] [INFO] Loading image: backgrounds/background1.png
+[19:40:31] [INFO] Loading image: UI/button_play.png
+[19:40:31] [INFO] Loading image: UI/button_play_hover.png
+[19:40:31] [INFO] Loading image: UI/button_setting.png
+[19:40:31] [INFO] Loading image: UI/button_setting_hover.png
+[19:40:31] [INFO] Loading maps
+[19:40:31] [INFO] Loading enemy trainers
+[19:40:31] [INFO] Loading image: character/ow7.png
+[19:40:31] [INFO] Loading image: exclamation.png
+[19:40:31] [INFO] Loading traders
+[19:40:31] [INFO] Loading image: character/ow3.png
+[19:40:31] [INFO] Loading image: ingame_ui/coin.png
+[19:40:31] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:40:31] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:40:31] [INFO] Loading image: UI/button_shop.png
+[19:40:31] [INFO] Loading image: UI/button_shop_hover.png
+[19:40:31] [INFO] Loading Player
+[19:40:31] [INFO] Loading image: character/ow1.png
+[19:40:31] [INFO] Loading bag
+[19:40:31] [INFO] OnlineManager initialized
+[19:40:31] [INFO] Loading image: ingame_ui/options1.png
+[19:40:31] [INFO] Loading image: UI/button_backpack.png
+[19:40:31] [INFO] Loading image: UI/button_backpack_hover.png
+[19:40:31] [INFO] Loading image: UI/button_x.png
+[19:40:31] [INFO] Loading image: UI/button_x_hover.png
+[19:40:31] [INFO] Loading image: UI/button_save.png
+[19:40:31] [INFO] Loading image: UI/button_save_hover.png
+[19:40:31] [INFO] Loading image: UI/button_load.png
+[19:40:31] [INFO] Loading image: UI/button_load_hover.png
+[19:40:31] [INFO] Loading image: UI/button_back.png
+[19:40:31] [INFO] Loading image: UI/button_back_hover.png
+[19:40:31] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:40:31] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:40:31] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:40:31] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:40:31] [INFO] Loading image: tileset/snow.png
+[19:40:31] [INFO] Loading image: tileset/gym.png
+[19:40:31] [INFO] Loading image: tileset/map.png
+[19:40:31] [INFO] Loading image: backgrounds/background2.png
+[19:40:31] [INFO] Changing scene to 'menu'
+[19:40:31] [INFO] Running the Game Loop ...
+[19:40:31] [INFO] Entering menu scene
+[19:40:31] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:40:33] [INFO] Changing scene to 'game'
+[19:40:33] [INFO] Entering game scene
+[19:40:33] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:40:33] [WARNING] WebSocket connection error: cannot schedule new futures after interpreter shutdown, reconnecting in 1.0s
+[19:40:57] [INFO] Initializing SceneManager
+[19:40:57] [INFO] Initializing Engine
+[19:40:58] [INFO] Loading image: backgrounds/background1.png
+[19:40:58] [INFO] Loading image: UI/button_play.png
+[19:40:58] [INFO] Loading image: UI/button_play_hover.png
+[19:40:58] [INFO] Loading image: UI/button_setting.png
+[19:40:58] [INFO] Loading image: UI/button_setting_hover.png
+[19:40:58] [INFO] Loading maps
+[19:40:58] [INFO] Loading enemy trainers
+[19:40:58] [INFO] Loading image: character/ow7.png
+[19:40:58] [INFO] Loading image: exclamation.png
+[19:40:58] [INFO] Loading traders
+[19:40:58] [INFO] Loading image: character/ow3.png
+[19:40:58] [INFO] Loading image: ingame_ui/coin.png
+[19:40:58] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:40:58] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:40:58] [INFO] Loading image: UI/button_shop.png
+[19:40:58] [INFO] Loading image: UI/button_shop_hover.png
+[19:40:58] [INFO] Loading Player
+[19:40:58] [INFO] Loading image: character/ow1.png
+[19:40:58] [INFO] Loading bag
+[19:40:58] [INFO] OnlineManager initialized
+[19:40:58] [INFO] Loading image: ingame_ui/options1.png
+[19:40:58] [INFO] Loading image: UI/button_backpack.png
+[19:40:58] [INFO] Loading image: UI/button_backpack_hover.png
+[19:40:58] [INFO] Loading image: UI/button_x.png
+[19:40:58] [INFO] Loading image: UI/button_x_hover.png
+[19:40:58] [INFO] Loading image: UI/button_save.png
+[19:40:58] [INFO] Loading image: UI/button_save_hover.png
+[19:40:58] [INFO] Loading image: UI/button_load.png
+[19:40:58] [INFO] Loading image: UI/button_load_hover.png
+[19:40:58] [INFO] Loading image: UI/button_back.png
+[19:40:58] [INFO] Loading image: UI/button_back_hover.png
+[19:40:58] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:40:58] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:40:58] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:40:58] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:40:58] [INFO] Loading image: tileset/snow.png
+[19:40:58] [INFO] Loading image: tileset/gym.png
+[19:40:58] [INFO] Loading image: tileset/map.png
+[19:40:58] [INFO] Loading image: backgrounds/background2.png
+[19:40:58] [INFO] Changing scene to 'menu'
+[19:40:58] [INFO] Running the Game Loop ...
+[19:40:58] [INFO] Entering menu scene
+[19:40:58] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:40:58] [INFO] Changing scene to 'game'
+[19:40:58] [INFO] Entering game scene
+[19:40:58] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:40:59] [WARNING] WebSocket connection error: cannot schedule new futures after interpreter shutdown, reconnecting in 1.0s
+[19:42:18] [INFO] Initializing SceneManager
+[19:42:50] [INFO] Initializing SceneManager
+[19:42:50] [INFO] Initializing Engine
+[19:42:50] [INFO] Loading image: backgrounds/background1.png
+[19:42:50] [INFO] Loading image: UI/button_play.png
+[19:42:50] [INFO] Loading image: UI/button_play_hover.png
+[19:42:50] [INFO] Loading image: UI/button_setting.png
+[19:42:50] [INFO] Loading image: UI/button_setting_hover.png
+[19:42:50] [INFO] Loading maps
+[19:42:51] [INFO] Loading enemy trainers
+[19:42:51] [INFO] Loading image: character/ow7.png
+[19:42:51] [INFO] Loading image: exclamation.png
+[19:42:51] [INFO] Loading traders
+[19:42:51] [INFO] Loading image: character/ow3.png
+[19:42:51] [INFO] Loading image: ingame_ui/coin.png
+[19:42:51] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:42:51] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:42:51] [INFO] Loading image: UI/button_shop.png
+[19:42:51] [INFO] Loading image: UI/button_shop_hover.png
+[19:42:51] [INFO] Loading Player
+[19:42:51] [INFO] Loading image: character/ow1.png
+[19:42:51] [INFO] Loading bag
+[19:42:51] [INFO] OnlineManager initialized
+[19:42:51] [INFO] Loading image: ingame_ui/options1.png
+[19:42:51] [INFO] Loading image: UI/button_backpack.png
+[19:42:51] [INFO] Loading image: UI/button_backpack_hover.png
+[19:42:51] [INFO] Loading image: UI/button_x.png
+[19:42:51] [INFO] Loading image: UI/button_x_hover.png
+[19:42:51] [INFO] Loading image: UI/button_save.png
+[19:42:51] [INFO] Loading image: UI/button_save_hover.png
+[19:42:51] [INFO] Loading image: UI/button_load.png
+[19:42:51] [INFO] Loading image: UI/button_load_hover.png
+[19:42:51] [INFO] Loading image: UI/button_back.png
+[19:42:51] [INFO] Loading image: UI/button_back_hover.png
+[19:42:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:42:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:42:51] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:42:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:42:51] [INFO] Loading image: tileset/snow.png
+[19:42:51] [INFO] Loading image: tileset/gym.png
+[19:42:51] [INFO] Loading image: tileset/map.png
+[19:42:51] [INFO] Loading image: backgrounds/background2.png
+[19:42:51] [INFO] Changing scene to 'menu'
+[19:42:51] [INFO] Running the Game Loop ...
+[19:42:51] [INFO] Entering menu scene
+[19:42:51] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:42:51] [INFO] Changing scene to 'game'
+[19:42:51] [INFO] Entering game scene
+[19:42:51] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:42:52] [INFO] WebSocket connected
+[19:42:52] [INFO] OnlineManager registered with id=0
+[19:43:50] [INFO] Initializing SceneManager
+[19:43:50] [INFO] Initializing Engine
+[19:43:50] [INFO] Loading image: backgrounds/background1.png
+[19:43:50] [INFO] Loading image: UI/button_play.png
+[19:43:50] [INFO] Loading image: UI/button_play_hover.png
+[19:43:50] [INFO] Loading image: UI/button_setting.png
+[19:43:50] [INFO] Loading image: UI/button_setting_hover.png
+[19:43:50] [INFO] Loading maps
+[19:43:51] [INFO] Loading enemy trainers
+[19:43:51] [INFO] Loading image: character/ow7.png
+[19:43:51] [INFO] Loading image: exclamation.png
+[19:43:51] [INFO] Loading traders
+[19:43:51] [INFO] Loading image: character/ow3.png
+[19:43:51] [INFO] Loading image: ingame_ui/coin.png
+[19:43:51] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:43:51] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:43:51] [INFO] Loading image: UI/button_shop.png
+[19:43:51] [INFO] Loading image: UI/button_shop_hover.png
+[19:43:51] [INFO] Loading Player
+[19:43:51] [INFO] Loading image: character/ow1.png
+[19:43:51] [INFO] Loading bag
+[19:43:51] [INFO] OnlineManager initialized
+[19:43:51] [INFO] Loading image: ingame_ui/options1.png
+[19:43:51] [INFO] Loading image: UI/button_backpack.png
+[19:43:51] [INFO] Loading image: UI/button_backpack_hover.png
+[19:43:51] [INFO] Loading image: UI/button_x.png
+[19:43:51] [INFO] Loading image: UI/button_x_hover.png
+[19:43:51] [INFO] Loading image: UI/button_save.png
+[19:43:51] [INFO] Loading image: UI/button_save_hover.png
+[19:43:51] [INFO] Loading image: UI/button_load.png
+[19:43:51] [INFO] Loading image: UI/button_load_hover.png
+[19:43:51] [INFO] Loading image: UI/button_back.png
+[19:43:51] [INFO] Loading image: UI/button_back_hover.png
+[19:43:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:43:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:43:51] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:43:51] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:43:51] [INFO] Loading image: tileset/snow.png
+[19:43:51] [INFO] Loading image: tileset/gym.png
+[19:43:51] [INFO] Loading image: tileset/map.png
+[19:43:51] [INFO] Loading image: backgrounds/background2.png
+[19:43:51] [INFO] Changing scene to 'menu'
+[19:43:51] [INFO] Running the Game Loop ...
+[19:43:51] [INFO] Entering menu scene
+[19:43:51] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:43:52] [INFO] Changing scene to 'game'
+[19:43:52] [INFO] Entering game scene
+[19:43:52] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:43:52] [INFO] WebSocket connected
+[19:43:52] [INFO] OnlineManager registered with id=0
+[19:44:01] [INFO] Initializing SceneManager
+[19:44:01] [INFO] Initializing Engine
+[19:44:01] [INFO] Loading image: backgrounds/background1.png
+[19:44:01] [INFO] Loading image: UI/button_play.png
+[19:44:01] [INFO] Loading image: UI/button_play_hover.png
+[19:44:02] [INFO] Loading image: UI/button_setting.png
+[19:44:02] [INFO] Loading image: UI/button_setting_hover.png
+[19:44:02] [INFO] Loading maps
+[19:44:02] [INFO] Loading enemy trainers
+[19:44:02] [INFO] Loading image: character/ow7.png
+[19:44:02] [INFO] Loading image: exclamation.png
+[19:44:02] [INFO] Loading traders
+[19:44:02] [INFO] Loading image: character/ow3.png
+[19:44:02] [INFO] Loading image: ingame_ui/coin.png
+[19:44:02] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:44:02] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:44:02] [INFO] Loading image: UI/button_shop.png
+[19:44:02] [INFO] Loading image: UI/button_shop_hover.png
+[19:44:02] [INFO] Loading Player
+[19:44:02] [INFO] Loading image: character/ow1.png
+[19:44:02] [INFO] Loading bag
+[19:44:02] [INFO] OnlineManager initialized
+[19:44:02] [INFO] Loading image: ingame_ui/options1.png
+[19:44:02] [INFO] Loading image: UI/button_backpack.png
+[19:44:02] [INFO] Loading image: UI/button_backpack_hover.png
+[19:44:02] [INFO] Loading image: UI/button_x.png
+[19:44:02] [INFO] Loading image: UI/button_x_hover.png
+[19:44:02] [INFO] Loading image: UI/button_save.png
+[19:44:02] [INFO] Loading image: UI/button_save_hover.png
+[19:44:02] [INFO] Loading image: UI/button_load.png
+[19:44:02] [INFO] Loading image: UI/button_load_hover.png
+[19:44:02] [INFO] Loading image: UI/button_back.png
+[19:44:02] [INFO] Loading image: UI/button_back_hover.png
+[19:44:02] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:44:02] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:44:02] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:44:02] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:44:02] [INFO] Loading image: tileset/snow.png
+[19:44:02] [INFO] Loading image: tileset/gym.png
+[19:44:02] [INFO] Loading image: tileset/map.png
+[19:44:02] [INFO] Loading image: backgrounds/background2.png
+[19:44:02] [INFO] Changing scene to 'menu'
+[19:44:02] [INFO] Running the Game Loop ...
+[19:44:02] [INFO] Entering menu scene
+[19:44:02] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:44:03] [INFO] Changing scene to 'game'
+[19:44:03] [INFO] Entering game scene
+[19:44:03] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:44:03] [INFO] WebSocket connected
+[19:44:03] [INFO] OnlineManager registered with id=1
+[19:45:01] [INFO] Initializing SceneManager
+[19:45:01] [INFO] Initializing Engine
+[19:45:01] [INFO] Loading image: backgrounds/background1.png
+[19:45:01] [INFO] Loading image: UI/button_play.png
+[19:45:01] [INFO] Loading image: UI/button_play_hover.png
+[19:45:01] [INFO] Loading image: UI/button_setting.png
+[19:45:01] [INFO] Loading image: UI/button_setting_hover.png
+[19:45:01] [INFO] Loading maps
+[19:45:01] [INFO] Loading enemy trainers
+[19:45:01] [INFO] Loading image: character/ow7.png
+[19:45:01] [INFO] Loading image: exclamation.png
+[19:45:01] [INFO] Loading traders
+[19:45:01] [INFO] Loading image: character/ow3.png
+[19:45:01] [INFO] Loading image: ingame_ui/coin.png
+[19:45:01] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:45:01] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:45:01] [INFO] Loading image: UI/button_shop.png
+[19:45:01] [INFO] Loading image: UI/button_shop_hover.png
+[19:45:01] [INFO] Loading Player
+[19:45:01] [INFO] Loading image: character/ow1.png
+[19:45:01] [INFO] Loading bag
+[19:45:01] [INFO] OnlineManager initialized
+[19:45:01] [INFO] Loading image: ingame_ui/options1.png
+[19:45:01] [INFO] Loading image: UI/button_backpack.png
+[19:45:01] [INFO] Loading image: UI/button_backpack_hover.png
+[19:45:01] [INFO] Loading image: UI/button_x.png
+[19:45:01] [INFO] Loading image: UI/button_x_hover.png
+[19:45:01] [INFO] Loading image: UI/button_save.png
+[19:45:01] [INFO] Loading image: UI/button_save_hover.png
+[19:45:01] [INFO] Loading image: UI/button_load.png
+[19:45:01] [INFO] Loading image: UI/button_load_hover.png
+[19:45:01] [INFO] Loading image: UI/button_back.png
+[19:45:01] [INFO] Loading image: UI/button_back_hover.png
+[19:45:01] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:45:01] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:45:01] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:45:01] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:45:01] [INFO] Loading image: tileset/snow.png
+[19:45:01] [INFO] Loading image: tileset/gym.png
+[19:45:01] [INFO] Loading image: tileset/map.png
+[19:45:01] [INFO] Loading image: backgrounds/background2.png
+[19:45:01] [INFO] Changing scene to 'menu'
+[19:45:01] [INFO] Running the Game Loop ...
+[19:45:01] [INFO] Entering menu scene
+[19:45:01] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:45:02] [INFO] Changing scene to 'game'
+[19:45:02] [INFO] Entering game scene
+[19:45:02] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:45:02] [INFO] WebSocket connected
+[19:45:02] [INFO] OnlineManager registered with id=2
+[19:46:12] [INFO] Initializing SceneManager
+[19:46:12] [INFO] Initializing Engine
+[19:46:12] [INFO] Loading image: backgrounds/background1.png
+[19:46:12] [INFO] Loading image: UI/button_play.png
+[19:46:12] [INFO] Loading image: UI/button_play_hover.png
+[19:46:12] [INFO] Loading image: UI/button_setting.png
+[19:46:12] [INFO] Loading image: UI/button_setting_hover.png
+[19:46:12] [INFO] Loading maps
+[19:46:12] [INFO] Loading enemy trainers
+[19:46:12] [INFO] Loading image: character/ow7.png
+[19:46:12] [INFO] Loading image: exclamation.png
+[19:46:13] [INFO] Loading traders
+[19:46:13] [INFO] Loading image: character/ow3.png
+[19:46:13] [INFO] Loading image: ingame_ui/coin.png
+[19:46:13] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:46:13] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:46:13] [INFO] Loading image: UI/button_shop.png
+[19:46:13] [INFO] Loading image: UI/button_shop_hover.png
+[19:46:13] [INFO] Loading Player
+[19:46:13] [INFO] Loading image: character/ow1.png
+[19:46:13] [INFO] Loading bag
+[19:46:13] [INFO] OnlineManager initialized
+[19:46:13] [INFO] Loading image: ingame_ui/options1.png
+[19:46:13] [INFO] Loading image: UI/button_backpack.png
+[19:46:13] [INFO] Loading image: UI/button_backpack_hover.png
+[19:46:13] [INFO] Loading image: UI/button_x.png
+[19:46:13] [INFO] Loading image: UI/button_x_hover.png
+[19:46:13] [INFO] Loading image: UI/button_save.png
+[19:46:13] [INFO] Loading image: UI/button_save_hover.png
+[19:46:13] [INFO] Loading image: UI/button_load.png
+[19:46:13] [INFO] Loading image: UI/button_load_hover.png
+[19:46:13] [INFO] Loading image: UI/button_back.png
+[19:46:13] [INFO] Loading image: UI/button_back_hover.png
+[19:46:13] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:46:13] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:46:13] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:46:13] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:46:13] [INFO] Loading image: tileset/snow.png
+[19:46:13] [INFO] Loading image: tileset/gym.png
+[19:46:13] [INFO] Loading image: tileset/map.png
+[19:46:13] [INFO] Loading image: backgrounds/background2.png
+[19:46:13] [INFO] Changing scene to 'menu'
+[19:46:13] [INFO] Running the Game Loop ...
+[19:46:13] [INFO] Entering menu scene
+[19:46:13] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:46:13] [INFO] Changing scene to 'game'
+[19:46:13] [INFO] Entering game scene
+[19:46:13] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:46:14] [INFO] WebSocket connected
+[19:46:14] [INFO] OnlineManager registered with id=3
+[19:51:26] [INFO] Initializing SceneManager
+[19:51:26] [INFO] Initializing Engine
+[19:51:26] [INFO] Loading image: backgrounds/background1.png
+[19:51:26] [INFO] Loading image: UI/button_play.png
+[19:51:26] [INFO] Loading image: UI/button_play_hover.png
+[19:51:26] [INFO] Loading image: UI/button_setting.png
+[19:51:26] [INFO] Loading image: UI/button_setting_hover.png
+[19:51:26] [INFO] Loading maps
+[19:51:27] [INFO] Loading enemy trainers
+[19:51:27] [INFO] Loading image: character/ow7.png
+[19:51:27] [INFO] Loading image: exclamation.png
+[19:51:27] [INFO] Loading traders
+[19:51:27] [INFO] Loading image: character/ow3.png
+[19:51:27] [INFO] Loading image: ingame_ui/coin.png
+[19:51:27] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:51:27] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:51:27] [INFO] Loading image: UI/button_shop.png
+[19:51:27] [INFO] Loading image: UI/button_shop_hover.png
+[19:51:27] [INFO] Loading Player
+[19:51:27] [INFO] Loading image: character/ow1.png
+[19:51:27] [INFO] Loading bag
+[19:51:27] [INFO] OnlineManager initialized
+[19:51:27] [INFO] Loading image: ingame_ui/options1.png
+[19:51:27] [INFO] Loading image: UI/button_backpack.png
+[19:51:27] [INFO] Loading image: UI/button_backpack_hover.png
+[19:51:27] [INFO] Loading image: UI/button_x.png
+[19:51:27] [INFO] Loading image: UI/button_x_hover.png
+[19:51:27] [INFO] Loading image: UI/button_save.png
+[19:51:27] [INFO] Loading image: UI/button_save_hover.png
+[19:51:27] [INFO] Loading image: UI/button_load.png
+[19:51:27] [INFO] Loading image: UI/button_load_hover.png
+[19:51:27] [INFO] Loading image: UI/button_back.png
+[19:51:27] [INFO] Loading image: UI/button_back_hover.png
+[19:51:27] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:51:27] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:51:27] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:51:27] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:51:27] [INFO] Loading image: tileset/snow.png
+[19:51:27] [INFO] Loading image: tileset/gym.png
+[19:51:27] [INFO] Loading image: tileset/map.png
+[19:51:27] [INFO] Loading image: backgrounds/background2.png
+[19:51:27] [INFO] Changing scene to 'menu'
+[19:51:27] [INFO] Running the Game Loop ...
+[19:51:27] [INFO] Entering menu scene
+[19:51:27] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:51:27] [INFO] Changing scene to 'game'
+[19:51:27] [INFO] Entering game scene
+[19:51:27] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:51:28] [INFO] WebSocket connected
+[19:51:28] [INFO] OnlineManager registered with id=4
+[19:58:25] [INFO] Initializing SceneManager
+[19:58:25] [INFO] Initializing Engine
+[19:58:25] [INFO] Loading image: backgrounds/background1.png
+[19:58:25] [INFO] Loading image: UI/button_play.png
+[19:58:25] [INFO] Loading image: UI/button_play_hover.png
+[19:58:25] [INFO] Loading image: UI/button_setting.png
+[19:58:25] [INFO] Loading image: UI/button_setting_hover.png
+[19:58:25] [INFO] Loading maps
+[19:58:25] [INFO] Loading enemy trainers
+[19:58:25] [INFO] Loading image: character/ow7.png
+[19:58:25] [INFO] Loading image: exclamation.png
+[19:58:25] [INFO] Loading traders
+[19:58:25] [INFO] Loading image: character/ow3.png
+[19:58:25] [INFO] Loading image: ingame_ui/coin.png
+[19:58:25] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:58:25] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:58:25] [INFO] Loading image: UI/button_shop.png
+[19:58:25] [INFO] Loading image: UI/button_shop_hover.png
+[19:58:25] [INFO] Loading Player
+[19:58:25] [INFO] Loading image: character/ow1.png
+[19:58:25] [INFO] Loading bag
+[19:58:25] [INFO] OnlineManager initialized
+[19:58:25] [INFO] Loading image: ingame_ui/options1.png
+[19:58:25] [INFO] Loading image: UI/button_backpack.png
+[19:58:25] [INFO] Loading image: UI/button_backpack_hover.png
+[19:58:25] [INFO] Loading image: UI/button_x.png
+[19:58:25] [INFO] Loading image: UI/button_x_hover.png
+[19:58:25] [INFO] Loading image: UI/button_save.png
+[19:58:25] [INFO] Loading image: UI/button_save_hover.png
+[19:58:25] [INFO] Loading image: UI/button_load.png
+[19:58:25] [INFO] Loading image: UI/button_load_hover.png
+[19:58:25] [INFO] Loading image: UI/button_back.png
+[19:58:25] [INFO] Loading image: UI/button_back_hover.png
+[19:58:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:58:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:58:25] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:58:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:58:25] [INFO] Loading image: tileset/snow.png
+[19:58:25] [INFO] Loading image: tileset/gym.png
+[19:58:25] [INFO] Loading image: tileset/map.png
+[19:58:25] [INFO] Loading image: backgrounds/background2.png
+[19:58:25] [INFO] Changing scene to 'menu'
+[19:58:25] [INFO] Running the Game Loop ...
+[19:58:25] [INFO] Entering menu scene
+[19:58:25] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:58:26] [INFO] Changing scene to 'game'
+[19:58:26] [INFO] Entering game scene
+[19:58:26] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:58:26] [INFO] WebSocket connected
+[19:58:26] [INFO] OnlineManager registered with id=5
+[19:58:34] [INFO] Initializing SceneManager
+[19:58:34] [INFO] Initializing Engine
+[19:58:34] [INFO] Loading image: backgrounds/background1.png
+[19:58:34] [INFO] Loading image: UI/button_play.png
+[19:58:34] [INFO] Loading image: UI/button_play_hover.png
+[19:58:34] [INFO] Loading image: UI/button_setting.png
+[19:58:34] [INFO] Loading image: UI/button_setting_hover.png
+[19:58:34] [INFO] Loading maps
+[19:58:34] [INFO] Loading enemy trainers
+[19:58:34] [INFO] Loading image: character/ow7.png
+[19:58:34] [INFO] Loading image: exclamation.png
+[19:58:34] [INFO] Loading traders
+[19:58:34] [INFO] Loading image: character/ow3.png
+[19:58:34] [INFO] Loading image: ingame_ui/coin.png
+[19:58:34] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[19:58:34] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[19:58:34] [INFO] Loading image: UI/button_shop.png
+[19:58:34] [INFO] Loading image: UI/button_shop_hover.png
+[19:58:34] [INFO] Loading Player
+[19:58:34] [INFO] Loading image: character/ow1.png
+[19:58:34] [INFO] Loading bag
+[19:58:34] [INFO] OnlineManager initialized
+[19:58:34] [INFO] Loading image: ingame_ui/options1.png
+[19:58:34] [INFO] Loading image: UI/button_backpack.png
+[19:58:34] [INFO] Loading image: UI/button_backpack_hover.png
+[19:58:34] [INFO] Loading image: UI/button_x.png
+[19:58:34] [INFO] Loading image: UI/button_x_hover.png
+[19:58:34] [INFO] Loading image: UI/button_save.png
+[19:58:34] [INFO] Loading image: UI/button_save_hover.png
+[19:58:34] [INFO] Loading image: UI/button_load.png
+[19:58:34] [INFO] Loading image: UI/button_load_hover.png
+[19:58:34] [INFO] Loading image: UI/button_back.png
+[19:58:34] [INFO] Loading image: UI/button_back_hover.png
+[19:58:34] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[19:58:34] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[19:58:34] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[19:58:34] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[19:58:34] [INFO] Loading image: tileset/snow.png
+[19:58:34] [INFO] Loading image: tileset/gym.png
+[19:58:34] [INFO] Loading image: tileset/map.png
+[19:58:35] [INFO] Loading image: backgrounds/background2.png
+[19:58:35] [INFO] Changing scene to 'menu'
+[19:58:35] [INFO] Running the Game Loop ...
+[19:58:35] [INFO] Entering menu scene
+[19:58:35] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[19:58:36] [INFO] Changing scene to 'game'
+[19:58:36] [INFO] Entering game scene
+[19:58:36] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[19:58:37] [INFO] WebSocket connected
+[19:58:37] [INFO] OnlineManager registered with id=6
+[20:40:21] [INFO] Initializing SceneManager
+[20:40:21] [INFO] Initializing Engine
+[20:40:21] [INFO] Loading image: backgrounds/background1.png
+[20:40:21] [INFO] Loading image: UI/button_play.png
+[20:40:21] [INFO] Loading image: UI/button_play_hover.png
+[20:40:21] [INFO] Loading image: UI/button_setting.png
+[20:40:21] [INFO] Loading image: UI/button_setting_hover.png
+[20:40:21] [INFO] Loading maps
+[20:40:22] [INFO] Loading enemy trainers
+[20:40:22] [INFO] Loading image: character/ow7.png
+[20:40:22] [INFO] Loading image: exclamation.png
+[20:40:22] [INFO] Loading traders
+[20:40:22] [INFO] Loading image: character/ow3.png
+[20:40:22] [INFO] Loading image: ingame_ui/coin.png
+[20:40:22] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[20:40:22] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[20:40:22] [INFO] Loading image: UI/button_shop.png
+[20:40:22] [INFO] Loading image: UI/button_shop_hover.png
+[20:40:22] [INFO] Loading Player
+[20:40:22] [INFO] Loading image: character/ow1.png
+[20:40:22] [INFO] Loading bag
+[20:40:22] [INFO] OnlineManager initialized
+[20:40:22] [INFO] Loading image: ingame_ui/options1.png
+[20:40:22] [INFO] Loading image: UI/button_backpack.png
+[20:40:22] [INFO] Loading image: UI/button_backpack_hover.png
+[20:40:22] [INFO] Loading image: UI/button_x.png
+[20:40:22] [INFO] Loading image: UI/button_x_hover.png
+[20:40:22] [INFO] Loading image: UI/button_save.png
+[20:40:22] [INFO] Loading image: UI/button_save_hover.png
+[20:40:22] [INFO] Loading image: UI/button_load.png
+[20:40:22] [INFO] Loading image: UI/button_load_hover.png
+[20:40:22] [INFO] Loading image: UI/button_back.png
+[20:40:22] [INFO] Loading image: UI/button_back_hover.png
+[20:40:22] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[20:40:22] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[20:40:22] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[20:40:22] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[20:40:22] [INFO] Loading image: tileset/snow.png
+[20:40:22] [INFO] Loading image: tileset/gym.png
+[20:40:22] [INFO] Loading image: tileset/map.png
+[20:40:22] [INFO] Loading image: backgrounds/background2.png
+[20:40:22] [INFO] Changing scene to 'menu'
+[20:40:22] [INFO] Running the Game Loop ...
+[20:40:22] [INFO] Entering menu scene
+[20:40:22] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[20:40:23] [INFO] Changing scene to 'game'
+[20:40:23] [INFO] Entering game scene
+[20:40:23] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[20:40:23] [INFO] WebSocket connected
+[20:40:23] [INFO] OnlineManager registered with id=7
+[20:40:42] [INFO] Initializing SceneManager
+[20:40:42] [INFO] Initializing Engine
+[20:40:42] [INFO] Loading image: backgrounds/background1.png
+[20:40:42] [INFO] Loading image: UI/button_play.png
+[20:40:42] [INFO] Loading image: UI/button_play_hover.png
+[20:40:42] [INFO] Loading image: UI/button_setting.png
+[20:40:42] [INFO] Loading image: UI/button_setting_hover.png
+[20:40:42] [INFO] Loading maps
+[20:40:43] [INFO] Loading enemy trainers
+[20:40:43] [INFO] Loading image: character/ow7.png
+[20:40:43] [INFO] Loading image: exclamation.png
+[20:40:43] [INFO] Loading traders
+[20:40:43] [INFO] Loading image: character/ow3.png
+[20:40:43] [INFO] Loading image: ingame_ui/coin.png
+[20:40:43] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[20:40:43] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[20:40:43] [INFO] Loading image: UI/button_shop.png
+[20:40:43] [INFO] Loading image: UI/button_shop_hover.png
+[20:40:43] [INFO] Loading Player
+[20:40:43] [INFO] Loading image: character/ow1.png
+[20:40:43] [INFO] Loading bag
+[20:40:43] [INFO] OnlineManager initialized
+[20:40:43] [INFO] Loading image: ingame_ui/options1.png
+[20:40:43] [INFO] Loading image: UI/button_backpack.png
+[20:40:43] [INFO] Loading image: UI/button_backpack_hover.png
+[20:40:43] [INFO] Loading image: UI/button_x.png
+[20:40:43] [INFO] Loading image: UI/button_x_hover.png
+[20:40:43] [INFO] Loading image: UI/button_save.png
+[20:40:43] [INFO] Loading image: UI/button_save_hover.png
+[20:40:43] [INFO] Loading image: UI/button_load.png
+[20:40:43] [INFO] Loading image: UI/button_load_hover.png
+[20:40:43] [INFO] Loading image: UI/button_back.png
+[20:40:43] [INFO] Loading image: UI/button_back_hover.png
+[20:40:43] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[20:40:43] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[20:40:43] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[20:40:43] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[20:40:43] [INFO] Loading image: tileset/snow.png
+[20:40:43] [INFO] Loading image: tileset/gym.png
+[20:40:43] [INFO] Loading image: tileset/map.png
+[20:40:43] [INFO] Loading image: backgrounds/background2.png
+[20:40:43] [INFO] Changing scene to 'menu'
+[20:40:43] [INFO] Running the Game Loop ...
+[20:40:43] [INFO] Entering menu scene
+[20:40:43] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[20:40:43] [INFO] Changing scene to 'game'
+[20:40:43] [INFO] Entering game scene
+[20:40:43] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[20:40:44] [INFO] WebSocket connected
+[20:40:44] [INFO] OnlineManager registered with id=8
+[20:42:39] [INFO] Initializing SceneManager
+[20:42:39] [INFO] Initializing Engine
+[20:42:39] [INFO] Loading image: backgrounds/background1.png
+[20:42:39] [INFO] Loading image: UI/button_play.png
+[20:42:39] [INFO] Loading image: UI/button_play_hover.png
+[20:42:39] [INFO] Loading image: UI/button_setting.png
+[20:42:39] [INFO] Loading image: UI/button_setting_hover.png
+[20:42:39] [INFO] Loading maps
+[20:42:40] [INFO] Loading enemy trainers
+[20:42:40] [INFO] Loading image: character/ow7.png
+[20:42:40] [INFO] Loading image: exclamation.png
+[20:42:40] [INFO] Loading traders
+[20:42:40] [INFO] Loading image: character/ow3.png
+[20:42:40] [INFO] Loading image: ingame_ui/coin.png
+[20:42:40] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[20:42:40] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[20:42:40] [INFO] Loading image: UI/button_shop.png
+[20:42:40] [INFO] Loading image: UI/button_shop_hover.png
+[20:42:40] [INFO] Loading Player
+[20:42:40] [INFO] Loading image: character/ow1.png
+[20:42:40] [INFO] Loading bag
+[20:42:40] [INFO] OnlineManager initialized
+[20:42:40] [INFO] Loading image: ingame_ui/options1.png
+[20:42:40] [INFO] Loading image: UI/button_backpack.png
+[20:42:40] [INFO] Loading image: UI/button_backpack_hover.png
+[20:42:40] [INFO] Loading image: UI/button_x.png
+[20:42:40] [INFO] Loading image: UI/button_x_hover.png
+[20:42:40] [INFO] Loading image: UI/button_save.png
+[20:42:40] [INFO] Loading image: UI/button_save_hover.png
+[20:42:40] [INFO] Loading image: UI/button_load.png
+[20:42:40] [INFO] Loading image: UI/button_load_hover.png
+[20:42:40] [INFO] Loading image: UI/button_back.png
+[20:42:40] [INFO] Loading image: UI/button_back_hover.png
+[20:42:40] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[20:42:40] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[20:42:40] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[20:42:40] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[20:42:40] [INFO] Loading image: tileset/snow.png
+[20:42:40] [INFO] Loading image: tileset/gym.png
+[20:42:40] [INFO] Loading image: tileset/map.png
+[20:42:40] [INFO] Loading image: backgrounds/background2.png
+[20:42:40] [INFO] Changing scene to 'menu'
+[20:42:40] [INFO] Running the Game Loop ...
+[20:42:40] [INFO] Entering menu scene
+[20:42:40] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[20:42:41] [INFO] Changing scene to 'game'
+[20:42:41] [INFO] Entering game scene
+[20:42:41] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[20:42:41] [INFO] WebSocket connected
+[20:42:41] [INFO] OnlineManager registered with id=9
+[20:42:58] [INFO] Initializing SceneManager
+[20:42:58] [INFO] Initializing Engine
+[20:42:58] [INFO] Loading image: backgrounds/background1.png
+[20:42:58] [INFO] Loading image: UI/button_play.png
+[20:42:58] [INFO] Loading image: UI/button_play_hover.png
+[20:42:58] [INFO] Loading image: UI/button_setting.png
+[20:42:58] [INFO] Loading image: UI/button_setting_hover.png
+[20:42:58] [INFO] Loading maps
+[20:42:58] [INFO] Loading enemy trainers
+[20:42:58] [INFO] Loading image: character/ow7.png
+[20:42:58] [INFO] Loading image: exclamation.png
+[20:42:58] [INFO] Loading traders
+[20:42:58] [INFO] Loading image: character/ow3.png
+[20:42:58] [INFO] Loading image: ingame_ui/coin.png
+[20:42:58] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[20:42:58] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[20:42:58] [INFO] Loading image: UI/button_shop.png
+[20:42:58] [INFO] Loading image: UI/button_shop_hover.png
+[20:42:58] [INFO] Loading Player
+[20:42:58] [INFO] Loading image: character/ow1.png
+[20:42:58] [INFO] Loading bag
+[20:42:58] [INFO] OnlineManager initialized
+[20:42:58] [INFO] Loading image: ingame_ui/options1.png
+[20:42:58] [INFO] Loading image: UI/button_backpack.png
+[20:42:58] [INFO] Loading image: UI/button_backpack_hover.png
+[20:42:58] [INFO] Loading image: UI/button_x.png
+[20:42:58] [INFO] Loading image: UI/button_x_hover.png
+[20:42:58] [INFO] Loading image: UI/button_save.png
+[20:42:58] [INFO] Loading image: UI/button_save_hover.png
+[20:42:58] [INFO] Loading image: UI/button_load.png
+[20:42:58] [INFO] Loading image: UI/button_load_hover.png
+[20:42:58] [INFO] Loading image: UI/button_back.png
+[20:42:58] [INFO] Loading image: UI/button_back_hover.png
+[20:42:58] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[20:42:58] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[20:42:58] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[20:42:58] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[20:42:58] [INFO] Loading image: tileset/snow.png
+[20:42:58] [INFO] Loading image: tileset/gym.png
+[20:42:58] [INFO] Loading image: tileset/map.png
+[20:42:59] [INFO] Loading image: backgrounds/background2.png
+[20:42:59] [INFO] Changing scene to 'menu'
+[20:42:59] [INFO] Running the Game Loop ...
+[20:42:59] [INFO] Entering menu scene
+[20:42:59] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[20:42:59] [INFO] Changing scene to 'game'
+[20:42:59] [INFO] Entering game scene
+[20:42:59] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[20:42:59] [INFO] WebSocket connected
+[20:42:59] [INFO] OnlineManager registered with id=0
+[20:43:07] [INFO] Initializing SceneManager
+[20:43:07] [INFO] Initializing Engine
+[20:43:07] [INFO] Loading image: backgrounds/background1.png
+[20:43:07] [INFO] Loading image: UI/button_play.png
+[20:43:07] [INFO] Loading image: UI/button_play_hover.png
+[20:43:07] [INFO] Loading image: UI/button_setting.png
+[20:43:07] [INFO] Loading image: UI/button_setting_hover.png
+[20:43:07] [INFO] Loading maps
+[20:43:08] [INFO] Loading enemy trainers
+[20:43:08] [INFO] Loading image: character/ow7.png
+[20:43:08] [INFO] Loading image: exclamation.png
+[20:43:08] [INFO] Loading traders
+[20:43:08] [INFO] Loading image: character/ow3.png
+[20:43:08] [INFO] Loading image: ingame_ui/coin.png
+[20:43:08] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[20:43:08] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[20:43:08] [INFO] Loading image: UI/button_shop.png
+[20:43:08] [INFO] Loading image: UI/button_shop_hover.png
+[20:43:08] [INFO] Loading Player
+[20:43:08] [INFO] Loading image: character/ow1.png
+[20:43:08] [INFO] Loading bag
+[20:43:08] [INFO] OnlineManager initialized
+[20:43:08] [INFO] Loading image: ingame_ui/options1.png
+[20:43:08] [INFO] Loading image: UI/button_backpack.png
+[20:43:08] [INFO] Loading image: UI/button_backpack_hover.png
+[20:43:08] [INFO] Loading image: UI/button_x.png
+[20:43:08] [INFO] Loading image: UI/button_x_hover.png
+[20:43:08] [INFO] Loading image: UI/button_save.png
+[20:43:08] [INFO] Loading image: UI/button_save_hover.png
+[20:43:08] [INFO] Loading image: UI/button_load.png
+[20:43:08] [INFO] Loading image: UI/button_load_hover.png
+[20:43:08] [INFO] Loading image: UI/button_back.png
+[20:43:08] [INFO] Loading image: UI/button_back_hover.png
+[20:43:08] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[20:43:08] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[20:43:08] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[20:43:08] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[20:43:08] [INFO] Loading image: tileset/snow.png
+[20:43:08] [INFO] Loading image: tileset/gym.png
+[20:43:08] [INFO] Loading image: tileset/map.png
+[20:43:08] [INFO] Loading image: backgrounds/background2.png
+[20:43:08] [INFO] Changing scene to 'menu'
+[20:43:08] [INFO] Running the Game Loop ...
+[20:43:08] [INFO] Entering menu scene
+[20:43:08] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[20:43:08] [INFO] Changing scene to 'game'
+[20:43:08] [INFO] Entering game scene
+[20:43:08] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[20:43:09] [INFO] WebSocket connected
+[20:43:09] [INFO] OnlineManager registered with id=1
+[20:50:49] [INFO] Initializing SceneManager
+[20:50:49] [INFO] Initializing Engine
+[20:50:49] [INFO] Loading image: backgrounds/background1.png
+[20:50:49] [INFO] Loading image: UI/button_play.png
+[20:50:49] [INFO] Loading image: UI/button_play_hover.png
+[20:50:49] [INFO] Loading image: UI/button_setting.png
+[20:50:49] [INFO] Loading image: UI/button_setting_hover.png
+[20:50:49] [INFO] Loading maps
+[20:50:49] [INFO] Loading enemy trainers
+[20:50:49] [INFO] Loading image: character/ow7.png
+[20:50:49] [INFO] Loading image: exclamation.png
+[20:50:49] [INFO] Loading traders
+[20:50:49] [INFO] Loading image: character/ow3.png
+[20:50:49] [INFO] Loading image: ingame_ui/coin.png
+[20:50:49] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[20:50:50] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[20:50:50] [INFO] Loading image: UI/button_shop.png
+[20:50:50] [INFO] Loading image: UI/button_shop_hover.png
+[20:50:50] [INFO] Loading Player
+[20:50:50] [INFO] Loading image: character/ow1.png
+[20:50:50] [INFO] Loading bag
+[20:50:50] [INFO] OnlineManager initialized
+[20:50:50] [INFO] Loading image: ingame_ui/options1.png
+[20:50:50] [INFO] Loading image: UI/button_backpack.png
+[20:50:50] [INFO] Loading image: UI/button_backpack_hover.png
+[20:50:50] [INFO] Loading image: UI/button_x.png
+[20:50:50] [INFO] Loading image: UI/button_x_hover.png
+[20:50:50] [INFO] Loading image: UI/button_save.png
+[20:50:50] [INFO] Loading image: UI/button_save_hover.png
+[20:50:50] [INFO] Loading image: UI/button_load.png
+[20:50:50] [INFO] Loading image: UI/button_load_hover.png
+[20:50:50] [INFO] Loading image: UI/button_back.png
+[20:50:50] [INFO] Loading image: UI/button_back_hover.png
+[20:50:50] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[20:50:50] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[20:50:50] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[20:50:50] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[20:50:50] [INFO] Loading image: tileset/snow.png
+[20:50:50] [INFO] Loading image: tileset/gym.png
+[20:50:50] [INFO] Loading image: tileset/map.png
+[20:51:05] [INFO] Initializing SceneManager
+[20:51:05] [INFO] Initializing Engine
+[20:51:05] [INFO] Loading image: backgrounds/background1.png
+[20:51:05] [INFO] Loading image: UI/button_play.png
+[20:51:05] [INFO] Loading image: UI/button_play_hover.png
+[20:51:05] [INFO] Loading image: UI/button_setting.png
+[20:51:05] [INFO] Loading image: UI/button_setting_hover.png
+[20:51:05] [INFO] Loading maps
+[20:51:05] [INFO] Loading enemy trainers
+[20:51:05] [INFO] Loading image: character/ow7.png
+[20:51:05] [INFO] Loading image: exclamation.png
+[20:51:05] [INFO] Loading traders
+[20:51:05] [INFO] Loading image: character/ow3.png
+[20:51:05] [INFO] Loading image: ingame_ui/coin.png
+[20:51:05] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[20:51:05] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[20:51:05] [INFO] Loading image: UI/button_shop.png
+[20:51:05] [INFO] Loading image: UI/button_shop_hover.png
+[20:51:05] [INFO] Loading Player
+[20:51:05] [INFO] Loading image: character/ow1.png
+[20:51:05] [INFO] Loading bag
+[20:51:05] [INFO] OnlineManager initialized
+[20:51:05] [INFO] Loading image: ingame_ui/options1.png
+[20:51:05] [INFO] Loading image: UI/button_backpack.png
+[20:51:05] [INFO] Loading image: UI/button_backpack_hover.png
+[20:51:05] [INFO] Loading image: UI/button_x.png
+[20:51:05] [INFO] Loading image: UI/button_x_hover.png
+[20:51:05] [INFO] Loading image: UI/button_save.png
+[20:51:05] [INFO] Loading image: UI/button_save_hover.png
+[20:51:05] [INFO] Loading image: UI/button_load.png
+[20:51:05] [INFO] Loading image: UI/button_load_hover.png
+[20:51:05] [INFO] Loading image: UI/button_back.png
+[20:51:05] [INFO] Loading image: UI/button_back_hover.png
+[20:51:05] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[20:51:05] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[20:51:05] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[20:51:05] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[20:51:05] [INFO] Loading image: tileset/snow.png
+[20:51:05] [INFO] Loading image: tileset/gym.png
+[20:51:05] [INFO] Loading image: tileset/map.png
+[20:51:05] [INFO] Loading image: backgrounds/background2.png
+[20:51:05] [INFO] Changing scene to 'menu'
+[20:51:05] [INFO] Running the Game Loop ...
+[20:51:05] [INFO] Entering menu scene
+[20:51:05] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[20:51:06] [INFO] Changing scene to 'game'
+[20:51:06] [INFO] Entering game scene
+[20:51:06] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[20:51:06] [INFO] WebSocket connected
+[20:51:06] [INFO] OnlineManager registered with id=0
+[20:51:13] [INFO] Initializing SceneManager
+[20:51:13] [INFO] Initializing Engine
+[20:51:13] [INFO] Loading image: backgrounds/background1.png
+[20:51:13] [INFO] Loading image: UI/button_play.png
+[20:51:13] [INFO] Loading image: UI/button_play_hover.png
+[20:51:13] [INFO] Loading image: UI/button_setting.png
+[20:51:13] [INFO] Loading image: UI/button_setting_hover.png
+[20:51:13] [INFO] Loading maps
+[20:51:13] [INFO] Loading enemy trainers
+[20:51:13] [INFO] Loading image: character/ow7.png
+[20:51:13] [INFO] Loading image: exclamation.png
+[20:51:13] [INFO] Loading traders
+[20:51:13] [INFO] Loading image: character/ow3.png
+[20:51:13] [INFO] Loading image: ingame_ui/coin.png
+[20:51:13] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[20:51:13] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[20:51:13] [INFO] Loading image: UI/button_shop.png
+[20:51:13] [INFO] Loading image: UI/button_shop_hover.png
+[20:51:13] [INFO] Loading Player
+[20:51:13] [INFO] Loading image: character/ow1.png
+[20:51:13] [INFO] Loading bag
+[20:51:13] [INFO] OnlineManager initialized
+[20:51:13] [INFO] Loading image: ingame_ui/options1.png
+[20:51:13] [INFO] Loading image: UI/button_backpack.png
+[20:51:13] [INFO] Loading image: UI/button_backpack_hover.png
+[20:51:13] [INFO] Loading image: UI/button_x.png
+[20:51:13] [INFO] Loading image: UI/button_x_hover.png
+[20:51:13] [INFO] Loading image: UI/button_save.png
+[20:51:13] [INFO] Loading image: UI/button_save_hover.png
+[20:51:13] [INFO] Loading image: UI/button_load.png
+[20:51:13] [INFO] Loading image: UI/button_load_hover.png
+[20:51:13] [INFO] Loading image: UI/button_back.png
+[20:51:13] [INFO] Loading image: UI/button_back_hover.png
+[20:51:13] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[20:51:13] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[20:51:13] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[20:51:13] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[20:51:13] [INFO] Loading image: tileset/snow.png
+[20:51:13] [INFO] Loading image: tileset/gym.png
+[20:51:13] [INFO] Loading image: tileset/map.png
+[20:51:13] [INFO] Loading image: backgrounds/background2.png
+[20:51:13] [INFO] Changing scene to 'menu'
+[20:51:13] [INFO] Running the Game Loop ...
+[20:51:13] [INFO] Entering menu scene
+[20:51:13] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[20:51:14] [INFO] Changing scene to 'game'
+[20:51:14] [INFO] Entering game scene
+[20:51:14] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[20:51:14] [INFO] WebSocket connected
+[20:51:14] [INFO] OnlineManager registered with id=1
