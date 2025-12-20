@@ -38,7 +38,7 @@ class EnemyTrainer(Entity):
         max_tiles: int | None = 2,
         facing: Direction | None = None,
     ) -> None:
-        super().__init__(x, y, game_manager)
+        super().__init__(x, y, game_manager, "enemy_trainer")
         self.classification = classification
         self.max_tiles = max_tiles
         if classification == EnemyTrainerClassification.STATIONARY:

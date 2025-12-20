@@ -12,12 +12,23 @@ class Entity:
     position: Position
     game_manager: GameManager
     
-    def __init__(self, x: float, y: float, game_manager: GameManager) -> None:
+    def __init__(self, x: float, y: float, game_manager: GameManager, char = "") -> None:
         # Sprite is only for debug, need to change into animations
-        self.animation = Animation(
-            "character/ow1.png", ["down", "left", "right", "up"], 4,
-            (GameSettings.TILE_SIZE, GameSettings.TILE_SIZE)
-        )
+        if char == "enemy_trainer":
+            self.animation = Animation(
+                "character/ow7.png", ["down", "left", "right", "up"], 4,
+                (GameSettings.TILE_SIZE, GameSettings.TILE_SIZE)
+            )
+        elif char == "trader":
+            self.animation = Animation(
+                "character/ow3.png", ["down", "left", "right", "up"], 4,
+                (GameSettings.TILE_SIZE, GameSettings.TILE_SIZE)
+            )
+        else:
+            self.animation = Animation(
+                "character/ow1.png", ["down", "left", "right", "up"], 4,
+                (GameSettings.TILE_SIZE, GameSettings.TILE_SIZE)
+            )
         
         self.position = Position(x, y)
         self.direction = Direction.DOWN

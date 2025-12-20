@@ -7,6 +7,9 @@
         { "x": 54, "y": 16, "classification": "stationary", "facing": "UP", "max_tiles": 2 },
         { "x": 31, "y": 31, "classification": "stationary", "facing": "UP", "max_tiles": 2 }
       ],
+      "traders": [
+        { "x": 27, "y": 27, "classification": "stationary", "facing": "LEFT", "max_tiles": 2 }
+      ],
       "teleport": [
         { "x": 24, "y": 23, "destination": "gym.tmx" },
         { "x": 16, "y": 28, "destination": "snow.tmx" }
@@ -25,6 +28,7 @@
       ],
       "roaming_mobs": [],
       "enemy_trainers": [],
+      "traders": [],
       "player": {
         "x": 12,
         "y": 12
@@ -40,6 +44,7 @@
       ],
       "roaming_mobs": [],
       "enemy_trainers": [],
+      "traders": [],
       "player": {
         "x": 9,
         "y": 18
@@ -62,7 +67,7 @@
     ],
     "items": [
       { "name": "Potion",      "count": 5,  "sprite_path": "ingame_ui/potion.png" },
-      { "name": "Coins",       "count": 3,  "sprite_path": "ingame_ui/coin.png" },
+      { "name": "Coins",       "count": 200,  "sprite_path": "ingame_ui/coin.png" },
       { "name": "Pokeball",    "count": 10, "sprite_path": "ingame_ui/ball.png" }
     ]
   }

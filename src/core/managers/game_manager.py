@@ -9,12 +9,14 @@ if TYPE_CHECKING:
     from src.maps.map import Map
     from src.entities.player import Player
     from src.entities.enemy_trainer import EnemyTrainer
+    from src.entities.trader import Trader
     from src.data.bag import Bag
 
 class GameManager:
     # Entities
     player: Player | None
     enemy_trainers: dict[str, list[EnemyTrainer]]
+    traders: dict[str, list[Trader]]
     bag: "Bag"
     
     # Map properties
@@ -28,6 +30,7 @@ class GameManager:
     def __init__(self, maps: dict[str, Map], start_map: str, 
                  player: Player | None,
                  enemy_trainers: dict[str, list[EnemyTrainer]], 
+                 traders: dict[str, list[Trader]],
                  bag: Bag | None = None):
                      
         from src.data.bag import Bag
@@ -36,6 +39,7 @@ class GameManager:
         self.current_map_key = start_map
         self.player = player
         self.enemy_trainers = enemy_trainers
+        self.traders = traders
         self.bag = bag if bag is not None else Bag([], [])
         self.cur_time = 0
         self.player_spawns: dict[str, Position] = {}
@@ -56,6 +60,10 @@ class GameManager:
     def current_teleporter(self) -> list[Teleport]:
         return self.maps[self.current_map_key].teleporters
     
+    @property
+    def current_traders(self) -> list[Trader]:
+        return self.traders[self.current_map_key]
+        
     def switch_map(self, target: str) -> None:
         if target not in self.maps:
             Logger.warning(f"Map '{target}' not loaded; cannot switch.")
@@ -85,6 +93,9 @@ class GameManager:
         for entity in self.enemy_trainers[self.current_map_key]:
             if rect.colliderect(entity.animation.rect):
                 return True
+        for entity in self.traders[self.current_map_key]:
+            if rect.colliderect(entity.animation.rect):
+                return True
         
         return False
         
@@ -111,6 +122,7 @@ class GameManager:
         for key, m in self.maps.items():
             block = m.to_dict()
             block["enemy_trainers"] = [t.to_dict() for t in self.enemy_trainers.get(key, [])]
+            block["traders"] = [t.to_dict() for t in self.traders.get(key, [])]
             # spawn = self.player_spawns.get(key)
             spawn = getattr(self, "player_spawns", {}).get(key)
             print("DEBUG spawn type:", type(spawn), spawn)
@@ -139,6 +151,7 @@ class GameManager:
         from src.maps.map import Map
         from src.entities.player import Player
         from src.entities.enemy_trainer import EnemyTrainer
+        from src.entities.trader import Trader
         from src.data.bag import Bag
         
         Logger.info("Loading maps")
@@ -146,6 +159,7 @@ class GameManager:
         maps: dict[str, Map] = {}
         player_spawns: dict[str, Position] = {}
         trainers: dict[str, list[EnemyTrainer]] = {}
+        traders: dict[str, list[Trader]] = {}
 
         for entry in maps_data:
             path = entry["path"]
@@ -161,6 +175,7 @@ class GameManager:
             maps, current_map,
             None, # Player
             trainers,
+            traders,  # Traders
             bag=None
         )
         gm.player_spawns = player_spawns
@@ -170,6 +185,11 @@ class GameManager:
         for m in data["map"]:
             raw_data = m["enemy_trainers"]
             gm.enemy_trainers[m["path"]] = [EnemyTrainer.from_dict(t, gm) for t in raw_data]
+
+        Logger.info("Loading traders")
+        for m in data["map"]:
+            raw_data = m["traders"]
+            gm.traders[m["path"]] = [Trader.from_dict(t, gm) for t in raw_data]
         
         Logger.info("Loading Player")
         if data.get("player"):

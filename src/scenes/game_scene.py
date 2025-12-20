@@ -108,6 +108,8 @@ class GameScene(Scene):
             self.game_manager.player.update(dt)
         for enemy in self.game_manager.current_enemy_trainers:
             enemy.update(dt)
+        for trader in self.game_manager.current_traders:
+            trader.update(dt)
             
         # Update others
         self.game_manager.bag.update(dt)
@@ -153,6 +155,8 @@ class GameScene(Scene):
             self.game_manager.current_map.draw(screen, camera)
         for enemy in self.game_manager.current_enemy_trainers:
             enemy.draw(screen, camera)
+        for trader in self.game_manager.current_traders:
+            trader.draw(screen, camera)
 
         # self.game_manager.bag.draw(screen)
 
