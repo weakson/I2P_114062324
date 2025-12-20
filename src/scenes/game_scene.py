@@ -46,6 +46,26 @@ class GameScene(Scene):
             px + 550, py - 500, 60, 60,
             lambda: setattr (self, 'show_overlay', "settings")
         )
+        self.guide_button = Button(
+            "UI/raw/UI_Flat_Button01a_4.png", "UI/raw/UI_Flat_Button01a_1.png",
+            px + 400, py - 500, 60, 60,
+            lambda: setattr (self, 'show_overlay', "guide")
+        )
+        self.tran_born_button = Button(
+            "UI/button_play.png", "UI/button_play_hover.png",
+            280, 185, 60, 60,
+            lambda: (setattr (self.game_manager.player, 'position', Position(16<<6, 30<<6)), setattr (self, 'show_overlay', ""))
+        )
+        self.tran_gym_button = Button(
+            "UI/button_play.png", "UI/button_play_hover.png",
+            360, 185, 60, 60,
+            lambda: (setattr (self.game_manager.player, 'position', Position(24<<6, 24<<6)), setattr (self, 'show_overlay', ""))
+        )
+        self.tran_snow_button = Button(
+            "UI/button_play.png", "UI/button_play_hover.png",
+            440, 185, 60, 60,
+            lambda: (setattr (self.game_manager.player, 'position', Position(16<<6, 29<<6)), setattr (self, 'show_overlay', ""))
+        )
         self.back_button = Button(
             "UI/button_x.png", "UI/button_x_hover.png",
             960, 155, 60, 60,
@@ -82,9 +102,9 @@ class GameScene(Scene):
             on_press=lambda v: sound_manager.set_volume(v / 100.0)
         )
         self.map_list = {
-            "snow": Sprite("tileset/snow.png", (120, 80)),
-            "gym": Sprite("tileset/gym.png", (133, 80)),
-            "map": Sprite("tileset/map.png", (135, 80)),
+            "snow.tmx": Sprite("tileset/snow.png", (240, 160)),
+            "gym.tmx": Sprite("tileset/gym.png", (266, 160)),
+            "map.tmx": Sprite("tileset/map.png", (270, 160)),
         }
         
     def _on_load_backup(self):
@@ -121,17 +141,22 @@ class GameScene(Scene):
 
         self.backpack_button.update (dt)
         self.setting_button.update (dt)
+        self.guide_button.update (dt)
+
+        if self.show_overlay != "":
+            self.back_button.update (dt)
 
         if self.show_overlay == "settings":
-            self.back_button.update (dt)
             self.mute_checkbox.update (dt)
             self.volume_slider.update (dt)
             self.save_button.update (dt)
             self.load_button.update (dt)
             self.home_button.update (dt)
-        
-        if self.show_overlay == "backpack":
-            self.back_button.update (dt)
+
+        if self.show_overlay == "guide":
+            self.tran_born_button.update (dt)
+            self.tran_gym_button.update (dt)
+            self.tran_snow_button.update (dt)
         
         if self.game_manager.player is not None and self.online_manager is not None:
             _ = self.online_manager.update(
@@ -169,6 +194,7 @@ class GameScene(Scene):
 
         self.backpack_button.draw(screen)
         self.setting_button.draw(screen)
+        self.guide_button.draw(screen)
 
         if self.show_overlay != "":
             overlay_surface = pg.Surface(screen.get_size(), pg.SRCALPHA)
@@ -182,6 +208,15 @@ class GameScene(Scene):
             screen.blit (overlay_rect.image, (240, 135))
             screen.blit (under_line.image, (240, 635))
             self.back_button.draw(screen)
+
+            if self.show_overlay == "guide":
+                font = pg.font.Font("assets/fonts/Minecraft.ttf", 25)
+                self.tran_born_button.draw(screen)
+                screen.blit (font.render("Born", True, (0,0,0)), (280, 250))
+                self.tran_gym_button.draw(screen)
+                screen.blit (font.render("Gym", True, (0,0,0)), (360, 250))
+                self.tran_snow_button.draw(screen)
+                screen.blit (font.render("Snow", True, (0,0,0)), (440, 250))
 
             if self.show_overlay == "settings":
                 font = pg.font.Font("assets/fonts/Minecraft.ttf", 50)

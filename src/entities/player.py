@@ -47,12 +47,16 @@ class Player(Entity):
         self.position = ...
         '''
         if input_manager.key_down(pg.K_LEFT) or input_manager.key_down(pg.K_a):
+            self.animation.switch ("left")
             dis.x -= 1
         if input_manager.key_down(pg.K_RIGHT) or input_manager.key_down(pg.K_d):
+            self.animation.switch ("right")
             dis.x += 1
         if input_manager.key_down(pg.K_UP) or input_manager.key_down(pg.K_w):
+            self.animation.switch ("up")
             dis.y -= 1
         if input_manager.key_down(pg.K_DOWN) or input_manager.key_down(pg.K_s):
+            self.animation.switch ("down")
             dis.y += 1
         if dis.x and dis.y:
             dis.x /= 1.414
