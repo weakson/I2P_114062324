@@ -7,6 +7,8 @@ from src.core.services import scene_manager, input_manager, sound_manager
 from src.utils import GameSettings, Position
 from typing import Any
 
+weakness = {"fire": "grass", "water": "fire", "grass": "water", "electric": "water", "ghost": "ghost", "dragon": "dragon"}
+
 class BattleScene(Scene):
     def __init__(self, game_manager: Any, enemy_data: dict, tp: str):
         super().__init__()
@@ -121,13 +123,13 @@ class BattleScene(Scene):
         self._action_in_progress = True
 
         # simple damage formula
-        atk = int(self.player_monster.get ("level", 1))
-        import random
-        crt = random.randint(0, 10000000)
-        dmg = atk * 2 if crt % 2 else atk
-        self.message = "Critical Damage!\n" if crt % 2 else ""
-        self.enemy_monster["hp"] = max(0, int(self.enemy_monster["hp"] - dmg))
-        self.message += f"{self.player_monster['name']} used Attack! {dmg} dmg."
+        atk = self.player_monster.get ("atk", 1)
+        is_weak =  weakness.get(self.player_monster.get("prop", ""), "") == self.enemy_monster.get("prop", "")
+        if is_weak:
+            atk = int(atk * 2)
+        self.message = "Critical Damage!\n" if is_weak else ""
+        self.enemy_monster["hp"] = max(0, int(self.enemy_monster["hp"] - atk))
+        self.message += f"{self.player_monster['name']} used Attack! {atk} dmg."
         self.message_timer = 0.9
 
         # check enemy death
@@ -160,13 +162,13 @@ class BattleScene(Scene):
             return
         self._action_in_progress = True
 
-        atk = int(self.enemy_monster.get ("level", 1))
-        import random
-        crt = random.randint(0, 10000000)
-        dmg = atk * 2 if crt % 2 else atk
-        self.message = "Critical Damage!\n" if crt % 2 else ""
-        self.player_monster["hp"] = max(0, int(self.player_monster["hp"] - dmg))
-        self.message += f"{self.enemy_monster['name']} used Attack! {dmg} dmg."
+        atk = self.enemy_monster.get ("atk", 1)
+        is_weak = weakness.get(self.enemy_monster.get("prop", ""), "") == self.player_monster.get("prop", "")
+        if is_weak:
+            atk = int(atk * 2)
+        self.message = "Critical Damage!\n" if is_weak else ""
+        self.player_monster["hp"] = max(0, int(self.player_monster["hp"] - atk))
+        self.message += f"{self.enemy_monster['name']} used Attack! {atk} dmg."
         self.message_timer = 0.9
 
         if self.player_monster["hp"] <= 0:

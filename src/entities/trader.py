@@ -81,9 +81,10 @@ class Trader(Entity):
     @override
     def update(self, dt: float) -> None:
 
-        self.buy_button.update(dt)
-        self.sell_button.update(dt)
-        self.shop_button.update(dt)
+        if self.show_overlay != "":
+            self.buy_button.update(dt)
+            self.sell_button.update(dt)
+            self.shop_button.update(dt)
 
         self._movement.update(self, dt)
         self._trader_los_to_player()
@@ -146,10 +147,6 @@ class Trader(Entity):
         self.los_direction = self.direction
 
     def _trader_rect(self) -> pygame.Rect | None:
-        '''
-        TODO: Create hitbox to detect line of sight of the enemies towards the player
-        '''
-
         tx = int (self.position.x)
         ty = int (self.position.y)
         ts = GameSettings.TILE_SIZE

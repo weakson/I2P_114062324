@@ -72,10 +72,13 @@ class Teleport:
     
 class Monster(TypedDict):
     name: str
+    atk: int
+    evo: int
     hp: int
     max_hp: int
     level: int
     sprite_path: str
+    prop: str
 
 class Item(TypedDict):
     name: str

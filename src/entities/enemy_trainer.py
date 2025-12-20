@@ -62,9 +62,12 @@ class EnemyTrainer(Entity):
                 "monsters": [
                     {
                         "name": "Chilizard",
+                        "evo": 2,
+                        "atk": 60,
                         "hp": 200,
                         "max_hp": 200,
                         "level": 2,
+                        "prop": "fire",
                         "sprite_path": "menu_sprites/menusprite2.png"
                     }
                 ]
