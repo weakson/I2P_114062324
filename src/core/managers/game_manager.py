@@ -2,6 +2,7 @@ from __future__ import annotations
 from src.utils import Logger, GameSettings, Position, Teleport
 import json, os
 import pygame as pg
+from copy import copy
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -65,11 +66,15 @@ class GameManager:
             
     def try_switch_map(self) -> None:
         if self.should_change_scene:
+            mk = copy (self.current_map_key)
             self.current_map_key = self.next_map
             self.next_map = ""
             self.should_change_scene = False
             if self.player:
-                self.player.position = self.maps[self.current_map_key].spawn.copy()
+                if mk == "snow.tmx":
+                    self.player.position = Position(16 * GameSettings.TILE_SIZE, 29 * GameSettings.TILE_SIZE)
+                else:
+                    self.player.position = self.maps[self.current_map_key].spawn.copy()
     
     def check_bush (self, rect: pg.Rect) -> bool:
         return self.maps[self.current_map_key].check_bush_collision(rect)

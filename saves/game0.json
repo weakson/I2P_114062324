@@ -8,7 +8,8 @@
         { "x": 31, "y": 31, "classification": "stationary", "facing": "UP", "max_tiles": 2 }
       ],
       "teleport": [
-        { "x": 24, "y": 23, "destination": "gym.tmx" }
+        { "x": 24, "y": 23, "destination": "gym.tmx" },
+        { "x": 16, "y": 28, "destination": "snow.tmx" }
       ],
       "player": {
         "x": 24,
@@ -27,6 +28,21 @@
       "player": {
         "x": 12,
         "y": 12
+      }
+    },
+    {
+      "path": "snow.tmx",
+      "teleport": [
+        { "x": 8, "y": 19, "destination": "map.tmx" },
+        { "x": 9, "y": 19, "destination": "map.tmx" },
+        { "x": 10, "y": 19, "destination": "map.tmx" },
+        { "x": 11, "y": 19, "destination": "map.tmx" }
+      ],
+      "roaming_mobs": [],
+      "enemy_trainers": [],
+      "player": {
+        "x": 9,
+        "y": 18
       }
     }
   ],
