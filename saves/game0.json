@@ -66,9 +66,10 @@
       { "name": "Dragonite", "evo": 2, "atk": 90, "hp": 180, "max_hp": 220, "level": 40, "sprite_path": "menu_sprites/menusprite6.png", "prop": "dragon" }
     ],
     "items": [
-      { "name": "Potion",      "count": 5,  "sprite_path": "ingame_ui/potion.png" },
-      { "name": "Atk Potion",  "count": 3,  "sprite_path": "ingame_ui/atk_potion.png" },
-      { "name": "Weaken Potion","count": 3,  "sprite_path": "ingame_ui/weak_potion.png" },
+      { "name": "Recover Potion",      "count": 5,  "sprite_path": "ingame_ui/potion.png" },
+      { "name": "Atk Potion",  "count": 3,  "sprite_path": "ingame_ui/potion.png" },
+      { "name": "Weaken Potion","count": 3,  "sprite_path": "ingame_ui/potion.png" },
+      { "name": "Evolution Potion", "count": 1, "sprite_path": "ingame_ui/potion.png", "price": 800 },
       { "name": "Coins",       "count": 200,  "sprite_path": "ingame_ui/coin.png" },
       { "name": "Pokeball",    "count": 10, "sprite_path": "ingame_ui/ball.png" }
     ]

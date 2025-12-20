@@ -1,5 +1,6 @@
 from __future__ import annotations
 import pygame as pg
+import random
 from .entity import Entity
 from src.scenes.battle_scene import BattleScene
 from src.core.services import input_manager, scene_manager
@@ -79,18 +80,7 @@ class Player(Entity):
         if self.game_manager.check_bush (pg.Rect (self.position.x, self.position.y, TS, TS)) and input_manager.key_down(pg.K_SPACE):
             if not self.in_bush:
                 self.in_bush = True
-                enemy_data = {
-                    "trainer_name": "Enemy Trainer",
-                    "monsters": [
-                        {
-                            "name": "Chilizard",
-                            "hp": 200,
-                            "max_hp": 200,
-                            "level": 2,
-                            "sprite_path": "menu_sprites/menusprite2.png"
-                        }
-                    ]
-                }
+                enemy_data = self._generate_wild_data()
                 scene_manager.register_scene("battle", BattleScene(self.game_manager, enemy_data, "catch"))
                 scene_manager.change_scene("battle")
         else:
@@ -124,3 +114,26 @@ class Player(Entity):
         Implement the correct algorithm of player camera
         '''
         return PositionCamera(int(self.position.x) - (GameSettings.SCREEN_WIDTH - GameSettings.TILE_SIZE >> 1), int(self.position.y) - (GameSettings.SCREEN_HEIGHT - GameSettings.TILE_SIZE >> 1))
+
+    def _generate_wild_data(self) -> dict:
+        # generate a single wild monster with reasonable stats and random sprite
+        names = ["Flick", "Mossy", "Pebble", "Flareon", "Aqua", "Volt", "Gloom", "Draco", "Bite", "Ripple", "Sparky", "Blip"]
+        props = ["fire", "water", "grass", "electric", "ghost", "dragon"]
+        name = random.choice(names)
+        prop = random.choice(props)
+        level = random.randint(1, 6)
+        atk = random.randint(10, 30)
+        max_hp = random.randint(40, 120)
+        hp = max_hp
+        sprite_idx = random.randint(1, 16)
+        sprite_path = f"menu_sprites/menusprite{sprite_idx}.png"
+        mon = {
+            "name": name,
+            "hp": hp,
+            "max_hp": max_hp,
+            "level": level,
+            "atk": atk,
+            "prop": prop,
+            "sprite_path": sprite_path,
+        }
+        return {"trainer_name": "Wild", "monsters": [mon]}

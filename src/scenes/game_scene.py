@@ -1,4 +1,5 @@
 import pygame as pg
+import random
 import threading
 import time
 
@@ -201,15 +202,17 @@ class GameScene(Scene):
         # Backpack overlay: build and update item buttons and target buttons
         if self.show_overlay == "backpack":
             # item buttons (right column)
-            start_x = 640
+            # moved further right per request
+            start_x = 820
             start_y = 185
             line_height = 60
             items = self.game_manager.bag._items_data
             self._backpack_item_buttons = []
             for i, item in enumerate(items):
                 y = start_y + i * line_height
-                # Only create a button for the Potion (index 0)
-                if i == 0 and item.get("name", "").lower() == "potion":
+                # only create a "Use" button for the Evolution Potion (背包內可用)
+                name = item.get("name", "").lower()
+                if name in ("evolution potion", "進化藥水"):
                     def make_click(idx: int):
                         return lambda idx=idx: self._start_using_item(idx)
                     btn = Button(
@@ -221,6 +224,7 @@ class GameScene(Scene):
                     self._backpack_item_buttons.append(btn)
                     btn.update(dt)
 
+            # if using an item, show target buttons over monsters
             # if using an item, show target buttons over monsters
             if self._pending_item_index is not None:
                 monsters = self.game_manager.bag._monsters_data
@@ -234,10 +238,11 @@ class GameScene(Scene):
                         def make_target(idx: int):
                             return lambda idx=idx: self._apply_item_to_mon(idx)
                         # small button to the right of monster block (moved further right)
+                        # move target button slightly left (closer to monster)
                         b = Button(
                             "UI/raw/UI_Flat_Button01a_4.png",
                             "UI/raw/UI_Flat_Button01a_1.png",
-                            start_xm + 380, my + 20, 80, 30,
+                            start_xm + 320, my + 20, 80, 30,
                             make_target(j)
                         )
                         self._use_target_buttons.append(b)
@@ -434,6 +439,15 @@ class GameScene(Scene):
                 try:
                     for btn in self._backpack_item_buttons:
                         btn.draw(screen)
+                        # draw "Use" label centered on the button
+                        try:
+                            lab = pg.font.Font("assets/fonts/Minecraft.ttf", 14)
+                        except Exception:
+                            lab = pg.font.Font(None, 14)
+                        label_s = lab.render("Use", True, (0,0,0))
+                        bx, by = btn.hitbox.topleft
+                        bw, bh = btn.hitbox.size
+                        screen.blit(label_s, (bx + (bw - label_s.get_width())//2, by + (bh - label_s.get_height())//2))
                 except Exception:
                     pass
 
@@ -560,8 +574,8 @@ class GameScene(Scene):
             return
         if items[item_index].get("count", 0) <= 0:
             return
-        # only allow Potion for now
-        if items[item_index].get("name", "").lower() != "potion":
+        # only allow potion-like items from backpack (e.g., Recover/Atk/Weaken/Evolution)
+        if 'potion' not in items[item_index].get("name", "").lower():
             return
         self._pending_item_index = item_index
         self._use_target_buttons = []
@@ -578,19 +592,36 @@ class GameScene(Scene):
         if monster_index < 0 or monster_index >= len(monsters):
             return
 
+
         item = items[ii]
-        if item.get("name", "").lower() != "potion":
-            self._pending_item_index = None
-            return
-        if item.get("count", 0) <= 0:
+        name = item.get("name", "").lower()
+        if 'potion' not in name or item.get("count", 0) <= 0:
             self._pending_item_index = None
             return
 
         mon = monsters[monster_index]
-        cur = int(mon.get("hp", 0))
-        max_hp = int(mon.get("max_hp", cur))
-        heal = min(10, max_hp - cur)
-        mon["hp"] = cur + heal
+        # Evolution Potion: multiply atk and max_hp by 1.5, set hp to max_hp, change sprite to a random different one
+        if name == 'evolution potion' or name == '進化藥水':
+            # multiply atk and max_hp
+            atk = int(mon.get('atk', 1))
+            max_hp = int(mon.get('max_hp', mon.get('hp', 1)))
+            new_atk = max(1, int(atk * 1.5))
+            new_max_hp = max(1, int(max_hp * 1.5))
+            mon['atk'] = new_atk
+            mon['max_hp'] = new_max_hp
+            mon['hp'] = new_max_hp
+            # choose a new sprite randomly from menusprite1..16 that is different from current
+            candidates = [f"menu_sprites/menusprite{n}.png" for n in range(1, 17)]
+            cur_sprite = mon.get('sprite_path', '')
+            choices = [c for c in candidates if c != cur_sprite]
+            if choices:
+                mon['sprite_path'] = random.choice(choices)
+        else:
+            # default generic potion: heal 10 hp (up to max)
+            cur = int(mon.get("hp", 0))
+            max_hp = int(mon.get("max_hp", cur))
+            heal = min(10, max_hp - cur)
+            mon["hp"] = cur + heal
 
         # consume item
         item["count"] = max(0, item.get("count", 0) - 1)

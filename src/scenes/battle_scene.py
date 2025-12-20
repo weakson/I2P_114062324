@@ -60,6 +60,8 @@ class BattleScene(Scene):
         # init monsters (player / enemy)
         self.player_monster = None
         self.enemy_monster = self._get_enemy_monster()
+        # index of the selected monster from bag (to sync HP back after battle)
+        self._selected_mon_index: int | None = None
 
         # UI: selection buttons for player's monsters
         # will contain tuples (Button, monster_dict, base_x, base_y)
@@ -158,6 +160,14 @@ class BattleScene(Scene):
             # after showing result for a short time, return to game
             self.message_timer += dt
             if self.message_timer >= 3.0:
+                # sync player monster HP back to bag (if selected)
+                try:
+                    if self._selected_mon_index is not None and self.player_monster is not None:
+                        mons = getattr(self.game_manager, 'bag')._monsters_data
+                        if 0 <= self._selected_mon_index < len(mons):
+                            mons[self._selected_mon_index]['hp'] = int(self.player_monster.get('hp', mons[self._selected_mon_index].get('hp', 0)))
+                except Exception:
+                    pass
                 # back to game
                 sound_manager.stop_all_sounds()
                 scene_manager.change_scene("game")
@@ -169,12 +179,16 @@ class BattleScene(Scene):
         # if input_manager.key_pressed(pg.K_RIGHT) or input_manager.key_pressed(pg.K_d):
         #     self.menu_index = (self.menu_index + 1) % len(self.menu_options)
         dt = pg.time.Clock().tick(60) / 1000.0
-        self.attack_button.update (dt)
-        self.run_button.update (dt)
-        # update potion buttons so they can be used multiple times during player turn
-        self.potion_hp_button.update(dt)
-        self.potion_atk_button.update(dt)
-        self.potion_weaken_button.update(dt)
+        # arrange buttons on the right side with equal spacing
+        width, height = GameSettings.SCREEN_WIDTH, GameSettings.SCREEN_HEIGHT
+        buttons = [self.potion_hp_button, self.potion_atk_button, self.potion_weaken_button, self.attack_button, self.run_button]
+        count = len(buttons)
+        spacing = 70
+        start_y = height // 2 - (spacing * (count - 1)) // 2
+        x = width - 160
+        for i, btn in enumerate(buttons):
+            btn.hitbox.topleft = (x, start_y + i * spacing)
+            btn.update(dt)
 
         # confirm
         # if input_manager.key_pressed(pg.K_SPACE) or input_manager.key_pressed(pg.K_RETURN):
@@ -225,10 +239,22 @@ class BattleScene(Scene):
 
     # ---------- Potion actions (battle-only, unlimited uses during player's turn) ----------
     def _use_potion_hp(self):
-        # heal player monster by 10 hp (up to max); does not consume items in bag (unlimited in-battle)
+        # heal player monster by 10 hp (up to max); consumes one Potion from bag
         if self.state != "player_turn":
             return
         if not self.player_monster:
+            return
+        # find potion in bag
+        items = getattr(self.game_manager, 'bag')._items_data
+        # accept either 'recover potion' (user renamed) or legacy 'potion'
+        idx = next((i for i, it in enumerate(items) if it.get('name','').lower() in ('recover potion', 'potion')), None)
+        if idx is None:
+            self.message = "No Potion in bag"
+            self.message_timer = 0.6
+            return
+        if items[idx].get('count', 0) <= 0:
+            self.message = "No Potion left"
+            self.message_timer = 0.6
             return
         cur = int(self.player_monster.get("hp", 0))
         max_hp = int(self.player_monster.get("max_hp", cur))
@@ -238,25 +264,42 @@ class BattleScene(Scene):
             return
         heal = min(10, max_hp - cur)
         self.player_monster["hp"] = cur + heal
+        items[idx]['count'] = max(0, int(items[idx].get('count', 0)) - 1)
         self.message = f"{self.player_monster.get('name','')} healed {heal} HP"
         self.message_timer = 0.6
 
     def _use_potion_atk(self):
-        # permanently increase player monster atk by +10 for this battle (can stack)
+        # increase player monster atk by +10 for this battle; consumes one Atk Potion from bag
         if self.state != "player_turn":
             return
         if not self.player_monster:
             return
+        items = getattr(self.game_manager, 'bag')._items_data
+        idx = next((i for i, it in enumerate(items) if it.get('name','').lower() == 'atk potion'), None)
+        if idx is None or items[idx].get('count', 0) <= 0:
+            self.message = "No Atk Potion left"
+            self.message_timer = 0.6
+            return
+        # consume
+        items[idx]['count'] = max(0, int(items[idx].get('count', 0)) - 1)
         self.player_monster["atk"] = int(self.player_monster.get("atk", 0)) + 10
         self.message = f"{self.player_monster.get('name','')} ATK increased!"
         self.message_timer = 0.6
 
     def _use_potion_weaken(self):
-        # decrease enemy monster atk by 10 (minimum 1)
+        # decrease enemy monster atk by 10 (minimum 1); consumes one Weaken Potion from bag
         if self.state != "player_turn":
             return
         if not self.enemy_monster:
             return
+        items = getattr(self.game_manager, 'bag')._items_data
+        idx = next((i for i, it in enumerate(items) if it.get('name','').lower() == 'weaken potion'), None)
+        if idx is None or items[idx].get('count', 0) <= 0:
+            self.message = "No Weaken Potion left"
+            self.message_timer = 0.6
+            return
+        # consume
+        items[idx]['count'] = max(0, int(items[idx].get('count', 0)) - 1)
         new_atk = max(1, int(self.enemy_monster.get("atk", 1)) - 10)
         delta = int(self.enemy_monster.get("atk", 1)) - new_atk
         self.enemy_monster["atk"] = new_atk
@@ -297,17 +340,41 @@ class BattleScene(Scene):
 
         if self.state == "player_turn":
             Font = pg.font.Font ("assets/fonts/Minecraft.ttf", 20)
-            self.attack_button.draw (screen)
-            self.run_button.draw (screen)
-            screen.blit (Font.render ("Attack", True, (0, 0, 0)), (525, 615)) # (500, 600) 120 * 50
-            screen.blit (Font.render ("Escape", True, (0, 0, 0)), (685, 615))
-            # draw potion buttons and labels
+            # draw potion buttons and labels (show remaining counts)
+            # get counts from bag items
+            def _count(name: str) -> int:
+                try:
+                    items = getattr(self.game_manager, 'bag')._items_data
+                except Exception:
+                    return 0
+                for it in items:
+                    if it.get('name', '').lower() == name.lower():
+                        return int(it.get('count', 0))
+                return 0
+
+            hp_c = _count('recover potion') or _count('potion')
+            atk_c = _count('atk potion')
+            weak_c = _count('weaken potion')
+
             self.potion_hp_button.draw(screen)
             self.potion_atk_button.draw(screen)
             self.potion_weaken_button.draw(screen)
-            screen.blit(Font.render("Heal", True, (0, 0, 0)), (360, 615))
-            screen.blit(Font.render("ATK+", True, (0, 0, 0)), (220, 615))
-            screen.blit(Font.render("Weaken", True, (0, 0, 0)), (100, 615))
+            # draw Attack and Escape buttons (actual buttons)
+            self.attack_button.draw(screen)
+            self.run_button.draw(screen)
+            # draw labels with counts aligned to buttons
+            bx, by = self.potion_hp_button.hitbox.topleft
+            Font = pg.font.Font ("assets/fonts/Minecraft.ttf", 20)
+            screen.blit(Font.render(f"Heal ({hp_c})", True, (0, 0, 0)), (bx + 8, by + 12))
+            bx, by = self.potion_atk_button.hitbox.topleft
+            screen.blit(Font.render(f"ATK+ ({atk_c})", True, (0, 0, 0)), (bx + 8, by + 12))
+            bx, by = self.potion_weaken_button.hitbox.topleft
+            screen.blit(Font.render(f"Weaken ({weak_c})", True, (0, 0, 0)), (bx + 8, by + 12))
+            # draw attack/run labels using their positions
+            bx, by = self.attack_button.hitbox.topleft
+            screen.blit (Font.render ("Attack", True, (0, 0, 0)), (bx + 8, by + 12))
+            bx, by = self.run_button.hitbox.topleft
+            screen.blit (Font.render ("Escape", True, (0, 0, 0)), (bx + 8, by + 12))
 
         # enemy area: right-top (shifted slightly left)
         enemy_x = width - 420
@@ -359,9 +426,10 @@ class BattleScene(Scene):
         atk_txt = self.font.render(f"ATK: {atk}", True, (0, 0, 0))
         prop_txt = self.font.render(f"PROP: {prop}", True, (0, 0, 0))
         lvl_txt = self.font.render(f"LV: {level}", True, (0, 0, 0))
+        # layout: place atk, prop, level on same line with more spacing to avoid overlap
         screen.blit(atk_txt, (tx, y + 22))
-        screen.blit(prop_txt, (tx + 100, y + 22))
-        screen.blit(lvl_txt, (tx + 180, y + 22))
+        screen.blit(prop_txt, (tx + 140, y + 22))
+        screen.blit(lvl_txt, (tx + 280, y + 22))
 
         # hp bar
         hp = int(mon.get("hp", 0))
@@ -392,13 +460,14 @@ class BattleScene(Scene):
         btn_w = 520
         btn_h = 80
 
-        def make_onclick(mon):
+        def make_onclick(mon, idx):
             def _select():
-                # choose this monster and begin player turn
+                # choose this monster (record index) and begin player turn
                 m = deepcopy(mon)
                 m['hp'] = int(m.get('hp', m.get('max_hp', 1)))
                 m['max_hp'] = int(m.get('max_hp', m['hp']))
                 self.player_monster = m
+                self._selected_mon_index = idx
                 self.state = 'player_turn'
                 # clear selection UI
                 self._select_buttons = []
@@ -413,7 +482,7 @@ class BattleScene(Scene):
                 "UI/raw/UI_Flat_Button01a_4.png",
                 "UI/raw/UI_Flat_Button01a_1.png",
                 x, y, btn_w, btn_h,
-                make_onclick(mon)
+                make_onclick(mon, i)
             )
             # store base positions for scrolling
             self._select_buttons.append((btn, mon, x, y))

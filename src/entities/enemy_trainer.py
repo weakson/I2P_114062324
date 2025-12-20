@@ -1,5 +1,6 @@
 from __future__ import annotations
 import pygame
+import random
 from enum import Enum
 from dataclasses import dataclass
 from typing import override
@@ -57,21 +58,7 @@ class EnemyTrainer(Entity):
         self._movement.update(self, dt)
         self._has_los_to_player()
         if self.detected and input_manager.key_pressed(pygame.K_SPACE):
-            enemy_data = {
-                "trainer_name": "Enemy Trainer",
-                "monsters": [
-                    {
-                        "name": "Chilizard",
-                        "evo": 2,
-                        "atk": 30,
-                        "hp": 150,
-                        "max_hp": 150,
-                        "level": 2,
-                        "prop": "fire",
-                        "sprite_path": "menu_sprites/menusprite2.png"
-                    }
-                ]
-            }
+            enemy_data = self._generate_enemy_data()
             scene_manager.register_scene("battle", BattleScene(self.game_manager, enemy_data, "battle"))
             scene_manager.change_scene("battle")
         self.animation.update_pos(self.position)
@@ -108,7 +95,7 @@ class EnemyTrainer(Entity):
         ts = GameSettings.TILE_SIZE
 
         if self.los_direction == Direction.RIGHT:
-            return pygame.Rect(tx + ts, ty, ts * self.max_tile, ts)
+            return pygame.Rect(tx + ts, ty, ts * (self.max_tiles or 0), ts)
         if self.los_direction == Direction.LEFT:
             return pygame.Rect(tx - ts * self.max_tiles, ty, ts * self.max_tiles, ts)
         if self.los_direction == Direction.DOWN:
@@ -157,6 +144,33 @@ class EnemyTrainer(Entity):
             max_tiles,
             facing,
         )
+
+    def _generate_enemy_data(self) -> dict:
+        # generate a simple trainer with 1 random monster (moderate stats, menusprite1..16)
+        names = [
+            "Chilizard", "Voltki", "Aquon", "Floria", "Glimmer", "Drakle", "Boulder",
+            "Shade", "Fang", "Breeze", "Spark", "Muddo", "Icy", "Blaze", "Ripple", "Stone"
+        ]
+        props = ["fire", "water", "grass", "electric", "ghost", "dragon"]
+        name = random.choice(names)
+        prop = random.choice(props)
+        level = random.randint(2, 8)
+        atk = random.randint(15, 40)
+        max_hp = random.randint(60, 140)
+        hp = max_hp
+        sprite_idx = random.randint(1, 16)
+        sprite_path = f"menu_sprites/menusprite{sprite_idx}.png"
+        mon = {
+            "name": name,
+            "evo": 1,
+            "atk": atk,
+            "hp": hp,
+            "max_hp": max_hp,
+            "level": level,
+            "prop": prop,
+            "sprite_path": sprite_path,
+        }
+        return {"trainer_name": "Enemy Trainer", "monsters": [mon]}
 
     @override
     def to_dict(self) -> dict[str, object]:

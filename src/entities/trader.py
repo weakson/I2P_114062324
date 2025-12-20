@@ -62,21 +62,42 @@ class Trader(Entity):
             660, 200, 120, 50,
             lambda: setattr (self, 'show_overlay', "sell")
         )
-        self.shop_button = Button(
-            "UI/button_shop.png", "UI/button_shop_hover.png",
-            900, 300, 75, 75,
-            self._shopping
-        )
+        # note: per-banner shop buttons will be created dynamically; no global shop_button here
+        # dynamic buttons for buy/sell overlays
+        self._buy_item_buttons: list[Button] = []
+        self._sell_mon_buttons: list[Button] = []
+        self._buy_price = 10
+        # overlay scrolling state
+        self._overlay_scroll_offset = 0
+        self._overlay_max_offset = 0
     
     def _shopping (self) -> None:
+        # original shop behavior: perform a simple buy (first potion) or sell (last monster)
         if self.show_overlay == "buy":
-            if self.game_manager.bag._items_data[1]["count"] > 10:
-                self.game_manager.bag._items_data[1]["count"] -= 10
-                self.game_manager.bag._items_data[0]["count"] += 1
+            # try to buy the first potion-like item
+            items = self.game_manager.bag._items_data
+            coin_idx = next((i for i, it in enumerate(items) if it.get('name','').lower().startswith('coin') or it.get('name','').lower() == 'coins'), None)
+            if coin_idx is None:
+                return
+            # find first potion-like item
+            pot_idx = next((i for i, it in enumerate(items) if 'potion' in it.get('name','').lower()), None)
+            if pot_idx is None:
+                return
+            if items[coin_idx].get('count', 0) >= self._buy_price:
+                items[coin_idx]['count'] = items[coin_idx].get('count', 0) - self._buy_price
+                items[pot_idx]['count'] = items[pot_idx].get('count', 0) + 1
         elif self.show_overlay == "sell":
-            if self.game_manager.bag._monsters_data:
-                self.game_manager.bag._monsters_data.pop()
-                self.game_manager.bag._items_data[1]["count"] += 200
+            # sell last monster for fixed coins (but prevent selling if this would leave zero monsters)
+            mons = self.game_manager.bag._monsters_data
+            if not mons or len(mons) <= 1:
+                return
+            mons.pop()
+            items = self.game_manager.bag._items_data
+            coin_idx = next((i for i, it in enumerate(items) if it.get('name','').lower().startswith('coin') or it.get('name','').lower() == 'coins'), None)
+            if coin_idx is None:
+                items.append({'name': 'Coins', 'count': 200, 'sprite_path': 'ingame_ui/coin.png'})
+            else:
+                items[coin_idx]['count'] = items[coin_idx].get('count', 0) + 200
 
     @override
     def update(self, dt: float) -> None:
@@ -84,7 +105,59 @@ class Trader(Entity):
         if self.show_overlay != "":
             self.buy_button.update(dt)
             self.sell_button.update(dt)
-            self.shop_button.update(dt)
+            # prepare interactive buttons for current overlay
+            # handle mouse wheel scrolling for overlay
+            mw = getattr(input_manager, 'mouse_wheel', 0)
+            scroll_step = 90
+            # determine total items and max offset depending on overlay
+            if self.show_overlay == "buy":
+                purchasable = [it for it in self.game_manager.bag._items_data if 'potion' in it.get('name','').lower()]
+                total_h = len(purchasable) * 90
+            elif self.show_overlay == "sell":
+                monsters = self.game_manager.bag._monsters_data
+                total_h = len(monsters) * 90
+            else:
+                total_h = 0
+            visible_h = 635 - 275
+            self._overlay_max_offset = max(0, total_h - visible_h)
+            if mw:
+                self._overlay_scroll_offset = max(0, min(self._overlay_max_offset, self._overlay_scroll_offset - mw * scroll_step))
+
+            if self.show_overlay == "buy":
+                start_x = 320
+                gap_y = 90
+                purchasable = [it for it in self.game_manager.bag._items_data if 'potion' in it.get('name','').lower()]
+                self._buy_item_buttons = []
+                for i, it in enumerate(purchasable):
+                    # baseline y then subtract scroll offset
+                    shop_x = 900
+                    y = 300 + i * gap_y - self._overlay_scroll_offset
+                    # only create/update buttons that fall within visible overlay area
+                    if y <= 275 or y >= 635:
+                        continue
+                    def make_buy(j, item_ref):
+                        return lambda j=j, item_ref=item_ref: self._buy_item_by_name(item_ref.get('name',''))
+                    b = Button("UI/button_shop.png", "UI/button_shop_hover.png", shop_x, y, 75, 75, make_buy(i, it))
+                    b.update(dt)
+                    self._buy_item_buttons.append(b)
+
+            elif self.show_overlay == "sell":
+                start_x = 280
+                start_y = 300
+                gap_y = 90
+                monsters = self.game_manager.bag._monsters_data
+                self._sell_mon_buttons = []
+                for i, m in enumerate(monsters):
+                    shop_x = 900
+                    y = 300 + i * gap_y - self._overlay_scroll_offset
+                    # only create/update buttons that fall within visible overlay area
+                    if y <= 275 or y >= 635:
+                        continue
+                    def make_sell(idx: int):
+                        return lambda idx=idx: self._sell_mon(idx)
+                    b = Button("UI/button_shop.png", "UI/button_shop_hover.png", shop_x, y, 75, 75, make_sell(i))
+                    b.update(dt)
+                    self._sell_mon_buttons.append(b)
 
         self._movement.update(self, dt)
         self._trader_los_to_player()
@@ -116,22 +189,84 @@ class Trader(Entity):
             screen.blit (under_line.image, (240, 635))
 
             font = pygame.font.Font("assets/fonts/Minecraft.ttf", 20)
-
             self.buy_button.draw(screen)
             screen.blit (font.render("Buy", True, (0,0,0)), (540, 215))
             self.sell_button.draw(screen)
             screen.blit (font.render("Sell", True, (0,0,0)), (700, 215))
+            # per-banner shop buttons are drawn next to each banner (no global shop button)
 
-            self.shop_button.draw(screen)
+            # show coins count
+            screen.blit (font.render(f"Coins: {self._coins_count()}", True, (255,255,0)), (600, 160))
 
-            block = Sprite ("UI/raw/UI_Flat_Banner03a.png", (600, 75))
-            screen.blit (block.image, (280, 300))
-            screen.blit (font.render(f"Coins: {self.game_manager.bag._items_data[1]['count']}", True, (255,255,0)), (600, 160))
-
+            # banner layout settings (shared for buy & sell)
+            banner_x = 320
+            banner_width = 520
+            # BUY overlay: show purchasable potions with buy button
             if self.show_overlay == "buy":
-                screen.blit (font.render("Buy Potion cost 10 Coins", True, (0,0,0)), (320, 320))
+                start_x = banner_x
+                start_y = 300
+                gap_y = 90
+                purchasable = [it for it in self.game_manager.bag._items_data if 'potion' in it.get('name','').lower()]
+                # draw banners with scroll offset and only render visible ones
+                for i, it in enumerate(purchasable):
+                    y = start_y + i * gap_y - self._overlay_scroll_offset
+                    if y <= 275 or y >= 635:
+                        continue
+                    block = Sprite ("UI/raw/UI_Flat_Banner03a.png", (banner_width, 75))
+                    screen.blit (block.image, (start_x, y))
+                    # image
+                    try:
+                        img = Sprite(it.get('sprite_path','ingame_ui/potion.png'), (60,60))
+                        screen.blit(img.image, (start_x + 12, y + 7))
+                    except Exception:
+                        pass
+                    screen.blit(font.render(it.get('name',''), True, (0,0,0)), (start_x + 90, y + 6))
+                    screen.blit(font.render(f"x{int(it.get('count',0))}", True, (0,0,0)), (start_x + 240, y + 6))
+                    # show per-item price if provided, otherwise fallback to default buy price
+                    item_price = it.get('price', self._buy_price)
+                    screen.blit(font.render(f"Price: {item_price}", True, (0,0,0)), (start_x + 90, y + 28))
+                # draw prebuilt buy buttons (they were created in update() only for visible items)
+                for b in self._buy_item_buttons:
+                    try:
+                        b.draw(screen)
+                    except Exception:
+                        pass
+
+            # SELL overlay: show all monsters with a sell button (use same x and width as buy)
             elif self.show_overlay == "sell":
-                screen.blit (font.render("Sell Monster get 200 Coins", True, (0,0,0)), (320, 320))
+                start_x = banner_x
+                start_y = 300
+                gap_y = 90
+                monsters = self.game_manager.bag._monsters_data
+                for i, m in enumerate(monsters):
+                    y = start_y + i * gap_y - self._overlay_scroll_offset
+                    if y <= 275 or y >= 635:
+                        continue
+                    block = Sprite ("UI/raw/UI_Flat_Banner03a.png", (banner_width, 75))
+                    screen.blit (block.image, (start_x, y))
+                    # sprite
+                    try:
+                        img = Sprite(m.get('sprite_path','menu_sprites/menusprite1.png'), (60,60))
+                        screen.blit(img.image, (start_x + 12, y + 7))
+                    except Exception:
+                        pass
+                    font_small = pygame.font.Font("assets/fonts/Minecraft.ttf", 14)
+                    screen.blit(font_small.render(m.get('name',''), True, (0,0,0)), (start_x + 90, y + 6))
+                    screen.blit(font_small.render(f"LV:{m.get('level',1)} ATK:{m.get('atk',0)} PROP:{m.get('prop','')}", True, (0,0,0)), (start_x + 90, y + 26))
+                    hp = int(m.get('hp',0))
+                    max_hp = int(m.get('max_hp', hp if hp>0 else 1))
+                    # hp bar
+                    pg = pygame
+                    pg.draw.rect(screen, (120,120,120), (start_x + 90, y + 44, 150, 12))
+                    ratio = max(0.0, min(1.0, hp / max_hp))
+                    pg.draw.rect(screen, (50,200,50), (start_x + 90, y + 44, int(150 * ratio), 12))
+                    screen.blit(font_small.render(f"HP: {hp}/{max_hp}", True, (0,0,0)), (start_x + 250, y + 40))
+                # draw prebuilt sell buttons
+                for b in self._sell_mon_buttons:
+                    try:
+                        b.draw(screen)
+                    except Exception:
+                        pass
 
 
     def _set_direction(self, direction: Direction) -> None:
@@ -152,7 +287,7 @@ class Trader(Entity):
         ts = GameSettings.TILE_SIZE
 
         if self.los_direction == Direction.RIGHT:
-            return pygame.Rect(tx + ts, ty, ts * self.max_tile, ts)
+            return pygame.Rect(tx + ts, ty, ts * (self.max_tiles or 0), ts)
         if self.los_direction == Direction.LEFT:
             return pygame.Rect(tx - ts * self.max_tiles, ty, ts * self.max_tiles, ts)
         if self.los_direction == Direction.DOWN:
@@ -201,6 +336,51 @@ class Trader(Entity):
             max_tiles,
             facing,
         )
+
+    # ----- shop helpers -----
+    def _coins_count(self) -> int:
+        try:
+            items = self.game_manager.bag._items_data
+        except Exception:
+            return 0
+        for it in items:
+            if it.get('name','').lower().startswith('coin') or it.get('name','').lower() == 'coins':
+                return int(it.get('count', 0))
+        return 0
+
+    def _buy_item_by_name(self, name: str) -> None:
+        items = self.game_manager.bag._items_data
+        # find coins
+        coin_idx = next((i for i, it in enumerate(items) if it.get('name','').lower().startswith('coin') or it.get('name','').lower() == 'coins'), None)
+        if coin_idx is None:
+            return
+        # find item by name
+        it_idx = next((i for i, it in enumerate(items) if it.get('name','').lower() == name.lower()), None)
+        if it_idx is None:
+            return
+        # price may be defined on item dict; fallback to default
+        price = int(items[it_idx].get('price', self._buy_price))
+        if items[coin_idx].get('count', 0) < price:
+            return
+        items[coin_idx]['count'] = items[coin_idx].get('count', 0) - price
+        items[it_idx]['count'] = items[it_idx].get('count', 0) + 1
+
+    def _sell_mon(self, mon_index: int) -> None:
+        mons = self.game_manager.bag._monsters_data
+        # do not allow selling if there would be zero monsters left
+        if not mons or len(mons) <= 1:
+            return
+        if mon_index < 0 or mon_index >= len(mons):
+            return
+        mons.pop(mon_index)
+        # give coins (200)
+        items = self.game_manager.bag._items_data
+        coin_idx = next((i for i, it in enumerate(items) if it.get('name','').lower().startswith('coin') or it.get('name','').lower() == 'coins'), None)
+        if coin_idx is None:
+            # create coins entry if missing
+            items.append({'name': 'Coins', 'count': 200, 'sprite_path': 'ingame_ui/coin.png'})
+        else:
+            items[coin_idx]['count'] = items[coin_idx].get('count', 0) + 200
 
     @override
     def to_dict(self) -> dict[str, object]:
