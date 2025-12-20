@@ -117,6 +117,10 @@ class GameScene(Scene):
             send_callback=self._send_chat,
             get_messages=self._get_messages,
         )
+        # Backpack item UI state
+        self._backpack_item_buttons: list[Button] = []
+        self._use_target_buttons: list[Button] = []
+        self._pending_item_index: int | None = None
 
     def _send_chat(self, txt: str) -> bool:
         try:
@@ -193,6 +197,52 @@ class GameScene(Scene):
             self.tran_born_button.update (dt)
             self.tran_gym_button.update (dt)
             self.tran_snow_button.update (dt)
+
+        # Backpack overlay: build and update item buttons and target buttons
+        if self.show_overlay == "backpack":
+            # item buttons (right column)
+            start_x = 640
+            start_y = 185
+            line_height = 60
+            items = self.game_manager.bag._items_data
+            self._backpack_item_buttons = []
+            for i, item in enumerate(items):
+                y = start_y + i * line_height
+                # Only create a button for the Potion (index 0)
+                if i == 0 and item.get("name", "").lower() == "potion":
+                    def make_click(idx: int):
+                        return lambda idx=idx: self._start_using_item(idx)
+                    btn = Button(
+                        "UI/raw/UI_Flat_Button01a_4.png",
+                        "UI/raw/UI_Flat_Button01a_1.png",
+                        start_x, y, 100, 40,
+                        make_click(i)
+                    )
+                    self._backpack_item_buttons.append(btn)
+                    btn.update(dt)
+
+            # if using an item, show target buttons over monsters
+            if self._pending_item_index is not None:
+                monsters = self.game_manager.bag._monsters_data
+                start_xm = 260
+                start_ym = 155
+                mon_line = 80
+                if not self._use_target_buttons:
+                    self._use_target_buttons = []
+                    for j, _ in enumerate(monsters):
+                        my = start_ym + j * mon_line
+                        def make_target(idx: int):
+                            return lambda idx=idx: self._apply_item_to_mon(idx)
+                        # small button to the right of monster block (moved further right)
+                        b = Button(
+                            "UI/raw/UI_Flat_Button01a_4.png",
+                            "UI/raw/UI_Flat_Button01a_1.png",
+                            start_xm + 320, my + 20, 80, 30,
+                            make_target(j)
+                        )
+                        self._use_target_buttons.append(b)
+                for b in self._use_target_buttons:
+                    b.update(dt)
         
         # TODO: UPDATE CHAT OVERLAY:
 
@@ -346,18 +396,26 @@ class GameScene(Scene):
                     screen.blit (block.image, (start_x, y))
                     Name = m["name"]
                     Level = m["level"]
-                    hp = m["hp"]
-                    max_hp = m["max_hp"]
-                    Info = f"HP: {hp}/{max_hp}"
+                    hp = int(m.get("hp", 0))
+                    max_hp = int(m.get("max_hp", hp if hp>0 else 1))
                     Img = Sprite (m["sprite_path"], (60, 60))
+                    # sprite
                     screen.blit (Img.image, (start_x + 15, y))
-                    screen.blit (font.render(Name, True, (0,0,0)), (start_x + 80, y + 10))
-                    Tot_rect = Sprite ("UI/raw/UI_Flat_BarFill01g.png", (150, 10))
-                    Cur_rect = Sprite ("UI/raw/UI_Flat_BarFill01a.png", (150 * hp // max_hp, 10))
-                    screen.blit (Tot_rect.image, (start_x + 80, y + 30))
-                    screen.blit (Cur_rect.image, (start_x + 80, y + 30))
-                    screen.blit (font.render(Info, True, (0,0,0)), (start_x + 80, y + 50))
-                    screen.blit (font.render(f"Level: {Level}", True, (0,0,0)), (start_x + 240, y + 30))
+                    # stats: name / level
+                    screen.blit (font.render(Name, True, (0,0,0)), (start_x + 80, y + 6))
+                    screen.blit (font.render(f"Level: {Level}", True, (0,0,0)), (start_x + 80, y + 26))
+                    # atk and prop
+                    screen.blit (font.render(f"ATK: {int(m.get('atk',0))}", True, (0,0,0)), (start_x + 220, y + 6))
+                    screen.blit (font.render(f"PROP: {m.get('prop','')}", True, (0,0,0)), (start_x + 220, y + 26))
+                    # hp bar
+                    bar_x = start_x + 80
+                    bar_y = y + 42
+                    bar_w = 150
+                    bar_h = 12
+                    ratio = max(0.0, min(1.0, hp / max_hp))
+                    pg.draw.rect(screen, (120,120,120), (bar_x, bar_y, bar_w, bar_h))
+                    pg.draw.rect(screen, (50,200,50), (bar_x, bar_y, int(bar_w * ratio), bar_h))
+                    screen.blit (font.render(f"HP: {hp}/{max_hp}", True, (0,0,0)), (bar_x + bar_w + 8, bar_y))
 
                 start_x = 640
                 start_y = 185
@@ -371,6 +429,30 @@ class GameScene(Scene):
                     screen.blit (Img.image, (start_x + 15, y))
                     screen.blit (font.render(Name, True, (0,0,0)), (start_x + 70, y))
                     screen.blit (font.render(f"x{Count}", True, (0,0,0)), (start_x + 300, y))
+
+                # draw item buttons
+                try:
+                    for btn in self._backpack_item_buttons:
+                        btn.draw(screen)
+                except Exception:
+                    pass
+
+                # if selecting target for an item, draw target buttons near monsters
+                if self._pending_item_index is not None:
+                    try:
+                        for b in self._use_target_buttons:
+                            b.draw(screen)
+                            # draw small label "Use" on the button
+                            try:
+                                lab = pg.font.Font("assets/fonts/Minecraft.ttf", 14)
+                            except Exception:
+                                lab = pg.font.Font(None, 14)
+                            label_s = lab.render("Use", True, (0,0,0))
+                            bx, by = b.hitbox.topleft
+                            bw, bh = b.hitbox.size
+                            screen.blit(label_s, (bx + (bw - label_s.get_width())//2, by + (bh - label_s.get_height())//2))
+                    except Exception:
+                        pass
 
         
         # draw remote players
@@ -469,3 +551,50 @@ class GameScene(Scene):
 
         # blit bubble to screen
         screen.blit(surf, (bx, by))
+
+    # ----------------- Item usage helpers -----------------
+    def _start_using_item(self, item_index: int) -> None:
+        # begin the item usage flow (select a monster target)
+        items = self.game_manager.bag._items_data
+        if item_index < 0 or item_index >= len(items):
+            return
+        if items[item_index].get("count", 0) <= 0:
+            return
+        # only allow Potion for now
+        if items[item_index].get("name", "").lower() != "potion":
+            return
+        self._pending_item_index = item_index
+        self._use_target_buttons = []
+
+    def _apply_item_to_mon(self, monster_index: int) -> None:
+        if self._pending_item_index is None:
+            return
+        items = self.game_manager.bag._items_data
+        monsters = self.game_manager.bag._monsters_data
+        ii = self._pending_item_index
+        if ii < 0 or ii >= len(items):
+            self._pending_item_index = None
+            return
+        if monster_index < 0 or monster_index >= len(monsters):
+            return
+
+        item = items[ii]
+        if item.get("name", "").lower() != "potion":
+            self._pending_item_index = None
+            return
+        if item.get("count", 0) <= 0:
+            self._pending_item_index = None
+            return
+
+        mon = monsters[monster_index]
+        cur = int(mon.get("hp", 0))
+        max_hp = int(mon.get("max_hp", cur))
+        heal = min(10, max_hp - cur)
+        mon["hp"] = cur + heal
+
+        # consume item
+        item["count"] = max(0, item.get("count", 0) - 1)
+
+        # clear pending state
+        self._pending_item_index = None
+        self._use_target_buttons = []

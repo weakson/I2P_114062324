@@ -6,6 +6,8 @@ from src.interface.components import Button
 from src.core.services import scene_manager, input_manager, sound_manager
 from src.utils import GameSettings, Position
 from typing import Any
+from src.sprites import Sprite
+from copy import deepcopy
 
 weakness = {"fire": "grass", "water": "fire", "grass": "water", "electric": "water", "ghost": "ghost", "dragon": "dragon"}
 
@@ -20,7 +22,8 @@ class BattleScene(Scene):
         self.background = BackgroundSprite("backgrounds/background1.png")
 
         # State: "player_turn", "enemy_turn", "result"
-        self.state = "player_turn"
+        # initial state: allow player to choose which monster to use
+        self.state = "select_monster"
         self.message = ""
         self.message_timer = 0.0
 
@@ -39,8 +42,16 @@ class BattleScene(Scene):
         self.menu_index = 0
 
         # init monsters (player / enemy)
-        self.player_monster = self._get_player_monster()
+        self.player_monster = None
         self.enemy_monster = self._get_enemy_monster()
+
+        # UI: selection buttons for player's monsters
+        # will contain tuples (Button, monster_dict, base_x, base_y)
+        self._select_buttons: list[tuple[Button, dict, int, int]] = []
+        self._selection_created = False
+        # scrolling offset (pixels) for selection list
+        self._selection_scroll_offset: int = 0
+        self._selection_max_offset: int = 0
 
         # simple flag to avoid repeating actions within same update
         self._action_in_progress = False
@@ -49,8 +60,9 @@ class BattleScene(Scene):
         # called when scene becomes active
         # play battle bgm if desired
         # sound_manager.play_bgm("battle.ogg")  # optional if you have bgm
-        self.state = "player_turn"
-        self.message = f"A battle started against {self.enemy_data.get('trainer_name', 'Trainer')}!"
+        # start in selection state, show a short intro message
+        self.state = "select_monster"
+        self.message = f"A battle started against {self.enemy_data.get('trainer_name', 'Trainer')}! Choose your monster."
         self.message_timer = 1.2
         sound_manager.play_bgm("RBY 107 Battle! (Trainer).ogg")
 
@@ -60,6 +72,17 @@ class BattleScene(Scene):
     def _get_player_monster(self):
         # Try to get a monster from game_manager.bag; fallback to a default
         monsters = getattr(self.game_manager, "bag")._monsters_data
+        if not monsters:
+            # fallback dummy
+            return {
+                "name": "NoMon",
+                "hp": 1,
+                "max_hp": 1,
+                "level": 1,
+                "atk": 1,
+                "sprite_path": "menu_sprites/menusprite2.png",
+                "prop": "fire",
+            }
         m = monsters[0].copy()
         # ensure fields
         m["hp"] = int(m.get("hp", m.get("max_hp", 20)))
@@ -87,6 +110,30 @@ class BattleScene(Scene):
             return
 
         # handle state machine
+        if self.state == "select_monster":
+            # create selection buttons once
+            if not self._selection_created:
+                self._create_selection_buttons()
+
+            # handle scroll input (keyboard + mouse wheel)
+            scroll_step = 80
+            # keyboard
+            if input_manager.key_pressed(pg.K_UP) or input_manager.key_pressed(pg.K_w):
+                self._selection_scroll_offset = max(0, self._selection_scroll_offset - scroll_step)
+            if input_manager.key_pressed(pg.K_DOWN) or input_manager.key_pressed(pg.K_s):
+                self._selection_scroll_offset = min(self._selection_max_offset, self._selection_scroll_offset + scroll_step)
+            # mouse wheel (positive = up)
+            mw = getattr(input_manager, 'mouse_wheel', 0)
+            if mw:
+                # decrease offset for wheel up
+                self._selection_scroll_offset = max(0, min(self._selection_max_offset, self._selection_scroll_offset - mw * scroll_step))
+
+            # update buttons positions according to scroll offset and update them
+            for btn, mon, base_x, base_y in list(self._select_buttons):
+                new_y = base_y - self._selection_scroll_offset
+                btn.hitbox.topleft = (base_x, new_y)
+                btn.update(dt)
+            return
         if self.state == "player_turn":
             self._update_player_turn()
         elif self.state == "enemy_turn":
@@ -195,13 +242,13 @@ class BattleScene(Scene):
             screen.blit (Font.render ("Attack", True, (0, 0, 0)), (525, 615)) # (500, 600) 120 * 50
             screen.blit (Font.render ("Escape", True, (0, 0, 0)), (685, 615))
 
-        # enemy area (top)
-        enemy_x = width // 2 - 150
-        enemy_y = 60
+        # enemy area: right-top (shifted slightly left)
+        enemy_x = width - 420
+        enemy_y = 40
         self._draw_monster_block(screen, self.enemy_monster, enemy_x, enemy_y, "ENEMY")
 
-        # player area (bottom)
-        player_x = width // 2 - 150
+        # player area: left-bottom
+        player_x = 40
         player_y = height - 180
         self._draw_monster_block(screen, self.player_monster, player_x, player_y, "PLAYER")
 
@@ -211,11 +258,43 @@ class BattleScene(Scene):
             rect = text_surf.get_rect(center=(width // 2, height // 2 + 100))
             screen.blit(text_surf, rect)
 
+        # if selecting, draw selection UI
+        if self.state == "select_monster":
+            self._draw_selection_ui(screen, width, height)
+            return
+
     def _draw_monster_block(self, screen, mon, x, y, label):
-        # name
+        # handle missing monster (e.g., before selection)
+        if mon is None:
+            txt = self.font.render(f"{label}: ---", True, (0, 0, 0))
+            screen.blit(txt, (x, y))
+            return
+        # sprite
+        sprite_path = mon.get("sprite_path", "")
+        sprite_size = (GameSettings.TILE_SIZE * 2, GameSettings.TILE_SIZE * 2)
+        try:
+            spr = Sprite(sprite_path, sprite_size)
+        except Exception:
+            spr = None
+
+        # layout: sprite on left, texts on right
+        tx = x + (spr.rect.width + 12 if spr else 0) + 8
+
+        # name and label
         name = mon.get("name", "???")
-        txt = self.font.render(f"{label}: {name}", True, (0, 0, 0))
-        screen.blit(txt, (x, y))
+        title_txt = self.font.render(f"{label}: {name}", True, (0, 0, 0))
+        screen.blit(title_txt, (tx, y))
+
+        # other stats
+        atk = int(mon.get("atk", 0))
+        prop = mon.get("prop", "")
+        level = int(mon.get("level", 1))
+        atk_txt = self.font.render(f"ATK: {atk}", True, (0, 0, 0))
+        prop_txt = self.font.render(f"PROP: {prop}", True, (0, 0, 0))
+        lvl_txt = self.font.render(f"LV: {level}", True, (0, 0, 0))
+        screen.blit(atk_txt, (tx, y + 22))
+        screen.blit(prop_txt, (tx + 100, y + 22))
+        screen.blit(lvl_txt, (tx + 180, y + 22))
 
         # hp bar
         hp = int(mon.get("hp", 0))
@@ -223,7 +302,100 @@ class BattleScene(Scene):
         bar_w = 220
         bar_h = 18
         ratio = max(0.0, min(1.0, hp / max_hp))
-        pg.draw.rect(screen, (100, 100, 100), (x, y + 28, bar_w, bar_h))
-        pg.draw.rect(screen, (50, 200, 50), (x, y + 28, int(bar_w * ratio), bar_h))
+        pg.draw.rect(screen, (100, 100, 100), (tx, y + 48, bar_w, bar_h))
+        pg.draw.rect(screen, (50, 200, 50), (tx, y + 48, int(bar_w * ratio), bar_h))
         hp_txt = self.font.render(f"HP: {hp}/{max_hp}", True, (0, 0, 0))
-        screen.blit(hp_txt, (x + bar_w + 8, y + 22))
+        screen.blit(hp_txt, (tx + bar_w + 8, y + 44))
+
+        # draw sprite after texts to respect rect
+        if spr:
+            spr.rect.topleft = (x, y)
+            spr.draw(screen)
+
+    # ---------- Selection UI helpers ----------
+    def _create_selection_buttons(self):
+        # create buttons for each monster in player's bag
+        monsters = getattr(self.game_manager, 'bag')._monsters_data
+        sw = GameSettings.SCREEN_WIDTH
+        sh = GameSettings.SCREEN_HEIGHT
+        # layout: vertical list centered
+        start_x = sw // 2 - 260
+        start_y = sh // 2 - 120
+        gap_y = 100
+        btn_w = 520
+        btn_h = 80
+
+        def make_onclick(mon):
+            def _select():
+                # choose this monster and begin player turn
+                m = deepcopy(mon)
+                m['hp'] = int(m.get('hp', m.get('max_hp', 1)))
+                m['max_hp'] = int(m.get('max_hp', m['hp']))
+                self.player_monster = m
+                self.state = 'player_turn'
+                # clear selection UI
+                self._select_buttons = []
+                self._selection_created = False
+            return _select
+
+        for i, mon in enumerate(monsters):
+            x = start_x
+            y = start_y + i * gap_y
+            # create a button for the whole entry (initial y; will be repositioned each frame)
+            btn = Button(
+                "UI/raw/UI_Flat_Button01a_4.png",
+                "UI/raw/UI_Flat_Button01a_1.png",
+                x, y, btn_w, btn_h,
+                make_onclick(mon)
+            )
+            # store base positions for scrolling
+            self._select_buttons.append((btn, mon, x, y))
+
+        self._selection_created = True
+        # compute max scroll offset
+        total_h = len(monsters) * gap_y
+        visible_h = sh - start_y - 80
+        self._selection_max_offset = max(0, total_h - visible_h)
+
+    def _draw_selection_ui(self, screen, width, height):
+        # draw title
+        title = self.font.render("Choose your monster", True, (0, 0, 0))
+        screen.blit(title, (width // 2 - title.get_width() // 2, 40))
+
+        # draw each button and monster info
+        for entry in self._select_buttons:
+            btn, mon, base_x, base_y = entry
+            btn.draw(screen)
+            # draw sprite and stats inside the button area
+            rect = btn.hitbox
+            # monster sprite
+            sprite_path = mon.get('sprite_path', '')
+            try:
+                spr = Sprite(sprite_path, (64, 64))
+            except Exception:
+                spr = None
+            if spr:
+                spr.rect.topleft = (rect.x + 8, rect.y + (rect.height - 64)//2)
+                spr.draw(screen)
+            # stats text
+            name_txt = self.font.render(str(mon.get('name', '')), True, (0, 0, 0))
+            atk_txt = self.font.render(f"ATK: {int(mon.get('atk', 0))}", True, (0, 0, 0))
+            prop_txt = self.font.render(f"PROP: {mon.get('prop', '')}", True, (0, 0, 0))
+            hp = int(mon.get('hp', mon.get('max_hp', 1)))
+            max_hp = int(mon.get('max_hp', hp))
+            hp_txt = self.font.render(f"HP: {hp}/{max_hp}", True, (0, 0, 0))
+            # positions
+            tx = rect.x + 80
+            ty = rect.y + 10
+            screen.blit(name_txt, (tx, ty))
+            screen.blit(atk_txt, (tx, ty + 20))
+            screen.blit(prop_txt, (tx + 100, ty + 20))
+            # draw hp bar under texts
+            bar_x = tx
+            bar_y = rect.y + rect.height - 26
+            bar_w = 300
+            bar_h = 14
+            ratio = max(0.0, min(1.0, hp / max_hp))
+            pg.draw.rect(screen, (120, 120, 120), (bar_x, bar_y, bar_w, bar_h))
+            pg.draw.rect(screen, (50, 200, 50), (bar_x, bar_y, int(bar_w * ratio), bar_h))
+            screen.blit(hp_txt, (bar_x + bar_w + 8, bar_y))

@@ -16932,3 +16932,389 @@
 [21:22:58] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 4.0s
 [21:23:03] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 8.0s
 [21:23:11] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 16.0s
+[21:56:24] [INFO] Initializing SceneManager
+[21:56:24] [INFO] Initializing Engine
+[21:56:24] [INFO] Loading image: backgrounds/background1.png
+[21:56:24] [INFO] Loading image: UI/button_play.png
+[21:56:24] [INFO] Loading image: UI/button_play_hover.png
+[21:56:24] [INFO] Loading image: UI/button_setting.png
+[21:56:24] [INFO] Loading image: UI/button_setting_hover.png
+[21:56:24] [INFO] Loading maps
+[21:56:25] [INFO] Loading enemy trainers
+[21:56:25] [INFO] Loading image: character/ow7.png
+[21:56:25] [INFO] Loading image: exclamation.png
+[21:56:25] [INFO] Loading traders
+[21:56:25] [INFO] Loading image: character/ow3.png
+[21:56:25] [INFO] Loading image: ingame_ui/coin.png
+[21:56:25] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[21:56:25] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[21:56:25] [INFO] Loading image: UI/button_shop.png
+[21:56:25] [INFO] Loading image: UI/button_shop_hover.png
+[21:56:25] [INFO] Loading Player
+[21:56:25] [INFO] Loading image: character/ow1.png
+[21:56:25] [INFO] Loading bag
+[21:56:25] [INFO] OnlineManager initialized
+[21:56:25] [INFO] Loading image: ingame_ui/options1.png
+[21:56:25] [INFO] Loading image: UI/button_backpack.png
+[21:56:25] [INFO] Loading image: UI/button_backpack_hover.png
+[21:56:25] [INFO] Loading image: UI/button_x.png
+[21:56:25] [INFO] Loading image: UI/button_x_hover.png
+[21:56:25] [INFO] Loading image: UI/button_save.png
+[21:56:25] [INFO] Loading image: UI/button_save_hover.png
+[21:56:25] [INFO] Loading image: UI/button_load.png
+[21:56:25] [INFO] Loading image: UI/button_load_hover.png
+[21:56:25] [INFO] Loading image: UI/button_back.png
+[21:56:25] [INFO] Loading image: UI/button_back_hover.png
+[21:56:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[21:56:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[21:56:25] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[21:56:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[21:56:25] [INFO] Loading image: tileset/snow.png
+[21:56:25] [INFO] Loading image: tileset/gym.png
+[21:56:25] [INFO] Loading image: tileset/map.png
+[21:56:25] [INFO] Loading image: backgrounds/background2.png
+[21:56:25] [INFO] Changing scene to 'menu'
+[21:56:25] [INFO] Running the Game Loop ...
+[21:56:25] [INFO] Entering menu scene
+[21:56:25] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[21:56:25] [INFO] Changing scene to 'game'
+[21:56:25] [INFO] Entering game scene
+[21:56:25] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[21:56:26] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[21:56:27] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[21:56:28] [INFO] Changing scene to 'battle'
+[21:56:29] [INFO] Entering battle scene
+[21:56:29] [INFO] Loading sound: RBY 107 Battle! (Trainer).ogg
+[21:57:22] [INFO] Initializing SceneManager
+[21:57:22] [INFO] Initializing Engine
+[21:57:22] [INFO] Loading image: backgrounds/background1.png
+[21:57:22] [INFO] Loading image: UI/button_play.png
+[21:57:22] [INFO] Loading image: UI/button_play_hover.png
+[21:57:22] [INFO] Loading image: UI/button_setting.png
+[21:57:22] [INFO] Loading image: UI/button_setting_hover.png
+[21:57:22] [INFO] Loading maps
+[21:57:23] [INFO] Loading enemy trainers
+[21:57:23] [INFO] Loading image: character/ow7.png
+[21:57:23] [INFO] Loading image: exclamation.png
+[21:57:23] [INFO] Loading traders
+[21:57:23] [INFO] Loading image: character/ow3.png
+[21:57:23] [INFO] Loading image: ingame_ui/coin.png
+[21:57:23] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[21:57:23] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[21:57:23] [INFO] Loading image: UI/button_shop.png
+[21:57:23] [INFO] Loading image: UI/button_shop_hover.png
+[21:57:23] [INFO] Loading Player
+[21:57:23] [INFO] Loading image: character/ow1.png
+[21:57:23] [INFO] Loading bag
+[21:57:23] [INFO] OnlineManager initialized
+[21:57:23] [INFO] Loading image: ingame_ui/options1.png
+[21:57:23] [INFO] Loading image: UI/button_backpack.png
+[21:57:23] [INFO] Loading image: UI/button_backpack_hover.png
+[21:57:23] [INFO] Loading image: UI/button_x.png
+[21:57:23] [INFO] Loading image: UI/button_x_hover.png
+[21:57:23] [INFO] Loading image: UI/button_save.png
+[21:57:23] [INFO] Loading image: UI/button_save_hover.png
+[21:57:23] [INFO] Loading image: UI/button_load.png
+[21:57:23] [INFO] Loading image: UI/button_load_hover.png
+[21:57:23] [INFO] Loading image: UI/button_back.png
+[21:57:23] [INFO] Loading image: UI/button_back_hover.png
+[21:57:23] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[21:57:23] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[21:57:23] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[21:57:23] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[21:57:23] [INFO] Loading image: tileset/snow.png
+[21:57:23] [INFO] Loading image: tileset/gym.png
+[21:57:23] [INFO] Loading image: tileset/map.png
+[21:57:23] [INFO] Loading image: backgrounds/background2.png
+[21:57:23] [INFO] Changing scene to 'menu'
+[21:57:23] [INFO] Running the Game Loop ...
+[21:57:23] [INFO] Entering menu scene
+[21:57:23] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[21:57:23] [INFO] Changing scene to 'game'
+[21:57:23] [INFO] Entering game scene
+[21:57:23] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[21:57:24] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[21:57:25] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[21:57:25] [INFO] Changing scene to 'battle'
+[21:57:27] [INFO] Entering battle scene
+[21:57:27] [INFO] Loading sound: RBY 107 Battle! (Trainer).ogg
+[21:57:28] [INFO] Loading image: menu_sprites/menusprite1.png
+[21:57:28] [INFO] Loading image: menu_sprites/menusprite2.png
+[21:57:28] [INFO] Loading image: menu_sprites/menusprite3.png
+[21:57:28] [INFO] Loading image: menu_sprites/menusprite4.png
+[21:57:28] [INFO] Loading image: menu_sprites/menusprite5.png
+[21:57:28] [INFO] Loading image: menu_sprites/menusprite6.png
+[21:57:43] [INFO] Loading sound: RBY 108 Victory! (Trainer).ogg
+[21:57:45] [INFO] Changing scene to 'game'
+[21:57:45] [INFO] Entering game scene
+[21:57:45] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[21:57:45] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[21:57:46] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[21:57:47] [INFO] Loading image: UI/raw/UI_Flat_FrameMarker03a.png
+[21:57:47] [INFO] Loading image: UI/raw/UI_Flat_BarFill01g.png
+[21:57:47] [INFO] Loading image: UI/raw/UI_Flat_Banner03a.png
+[21:57:47] [INFO] Loading image: UI/raw/UI_Flat_BarFill01a.png
+[21:57:47] [INFO] Loading image: ingame_ui/potion.png
+[21:57:47] [INFO] Loading image: ingame_ui/ball.png
+[21:57:49] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 4.0s
+[21:57:53] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 8.0s
+[22:00:35] [INFO] Initializing SceneManager
+[22:00:35] [INFO] Initializing Engine
+[22:00:35] [INFO] Loading image: backgrounds/background1.png
+[22:00:35] [INFO] Loading image: UI/button_play.png
+[22:00:35] [INFO] Loading image: UI/button_play_hover.png
+[22:00:35] [INFO] Loading image: UI/button_setting.png
+[22:00:35] [INFO] Loading image: UI/button_setting_hover.png
+[22:00:35] [INFO] Loading maps
+[22:00:35] [INFO] Loading enemy trainers
+[22:00:35] [INFO] Loading image: character/ow7.png
+[22:00:35] [INFO] Loading image: exclamation.png
+[22:00:35] [INFO] Loading traders
+[22:00:35] [INFO] Loading image: character/ow3.png
+[22:00:35] [INFO] Loading image: ingame_ui/coin.png
+[22:00:35] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[22:00:35] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[22:00:35] [INFO] Loading image: UI/button_shop.png
+[22:00:35] [INFO] Loading image: UI/button_shop_hover.png
+[22:00:35] [INFO] Loading Player
+[22:00:35] [INFO] Loading image: character/ow1.png
+[22:00:35] [INFO] Loading bag
+[22:00:35] [INFO] OnlineManager initialized
+[22:00:35] [INFO] Loading image: ingame_ui/options1.png
+[22:00:35] [INFO] Loading image: UI/button_backpack.png
+[22:00:35] [INFO] Loading image: UI/button_backpack_hover.png
+[22:00:35] [INFO] Loading image: UI/button_x.png
+[22:00:35] [INFO] Loading image: UI/button_x_hover.png
+[22:00:35] [INFO] Loading image: UI/button_save.png
+[22:00:35] [INFO] Loading image: UI/button_save_hover.png
+[22:00:35] [INFO] Loading image: UI/button_load.png
+[22:00:35] [INFO] Loading image: UI/button_load_hover.png
+[22:00:35] [INFO] Loading image: UI/button_back.png
+[22:00:35] [INFO] Loading image: UI/button_back_hover.png
+[22:00:35] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[22:00:35] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[22:00:35] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[22:00:35] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[22:00:35] [INFO] Loading image: tileset/snow.png
+[22:00:35] [INFO] Loading image: tileset/gym.png
+[22:00:35] [INFO] Loading image: tileset/map.png
+[22:00:35] [INFO] Loading image: backgrounds/background2.png
+[22:00:35] [INFO] Changing scene to 'menu'
+[22:00:35] [INFO] Running the Game Loop ...
+[22:00:35] [INFO] Entering menu scene
+[22:00:35] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[22:00:36] [INFO] Changing scene to 'game'
+[22:00:36] [INFO] Entering game scene
+[22:00:36] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[22:00:37] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[22:00:38] [INFO] Changing scene to 'battle'
+[22:00:38] [INFO] Entering battle scene
+[22:00:38] [INFO] Loading sound: RBY 107 Battle! (Trainer).ogg
+[22:00:39] [INFO] Loading image: menu_sprites/menusprite1.png
+[22:00:39] [INFO] Loading image: menu_sprites/menusprite2.png
+[22:00:39] [INFO] Loading image: menu_sprites/menusprite3.png
+[22:00:39] [INFO] Loading image: menu_sprites/menusprite4.png
+[22:00:39] [INFO] Loading image: menu_sprites/menusprite5.png
+[22:00:39] [INFO] Loading image: menu_sprites/menusprite6.png
+[22:04:25] [INFO] Initializing SceneManager
+[22:04:25] [INFO] Initializing Engine
+[22:04:25] [INFO] Loading image: backgrounds/background1.png
+[22:04:25] [INFO] Loading image: UI/button_play.png
+[22:04:25] [INFO] Loading image: UI/button_play_hover.png
+[22:04:25] [INFO] Loading image: UI/button_setting.png
+[22:04:25] [INFO] Loading image: UI/button_setting_hover.png
+[22:04:25] [INFO] Loading maps
+[22:04:25] [INFO] Loading enemy trainers
+[22:04:25] [INFO] Loading image: character/ow7.png
+[22:04:25] [INFO] Loading image: exclamation.png
+[22:04:25] [INFO] Loading traders
+[22:04:25] [INFO] Loading image: character/ow3.png
+[22:04:25] [INFO] Loading image: ingame_ui/coin.png
+[22:04:25] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[22:04:25] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[22:04:25] [INFO] Loading image: UI/button_shop.png
+[22:04:25] [INFO] Loading image: UI/button_shop_hover.png
+[22:04:25] [INFO] Loading Player
+[22:04:25] [INFO] Loading image: character/ow1.png
+[22:04:25] [INFO] Loading bag
+[22:04:25] [INFO] OnlineManager initialized
+[22:04:25] [INFO] Loading image: ingame_ui/options1.png
+[22:04:25] [INFO] Loading image: UI/button_backpack.png
+[22:04:25] [INFO] Loading image: UI/button_backpack_hover.png
+[22:04:25] [INFO] Loading image: UI/button_x.png
+[22:04:25] [INFO] Loading image: UI/button_x_hover.png
+[22:04:25] [INFO] Loading image: UI/button_save.png
+[22:04:25] [INFO] Loading image: UI/button_save_hover.png
+[22:04:25] [INFO] Loading image: UI/button_load.png
+[22:04:25] [INFO] Loading image: UI/button_load_hover.png
+[22:04:25] [INFO] Loading image: UI/button_back.png
+[22:04:25] [INFO] Loading image: UI/button_back_hover.png
+[22:04:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[22:04:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[22:04:25] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[22:04:25] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[22:04:25] [INFO] Loading image: tileset/snow.png
+[22:04:25] [INFO] Loading image: tileset/gym.png
+[22:04:25] [INFO] Loading image: tileset/map.png
+[22:04:25] [INFO] Loading image: backgrounds/background2.png
+[22:04:25] [INFO] Changing scene to 'menu'
+[22:04:25] [INFO] Running the Game Loop ...
+[22:04:25] [INFO] Entering menu scene
+[22:04:25] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[22:04:26] [INFO] Changing scene to 'game'
+[22:04:26] [INFO] Entering game scene
+[22:04:26] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[22:04:26] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[22:04:28] [INFO] Changing scene to 'battle'
+[22:04:28] [INFO] Entering battle scene
+[22:04:28] [INFO] Loading sound: RBY 107 Battle! (Trainer).ogg
+[22:04:29] [INFO] Loading image: menu_sprites/menusprite2.png
+[22:04:29] [INFO] Loading image: menu_sprites/menusprite1.png
+[22:04:29] [INFO] Loading image: menu_sprites/menusprite3.png
+[22:04:29] [INFO] Loading image: menu_sprites/menusprite4.png
+[22:04:29] [INFO] Loading image: menu_sprites/menusprite5.png
+[22:04:29] [INFO] Loading image: menu_sprites/menusprite6.png
+[22:04:43] [INFO] Loading sound: RBY 108 Victory! (Trainer).ogg
+[22:04:45] [INFO] Changing scene to 'game'
+[22:04:45] [INFO] Entering game scene
+[22:04:45] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[22:04:45] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[22:04:47] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[22:10:10] [INFO] Initializing SceneManager
+[22:10:10] [INFO] Initializing Engine
+[22:10:10] [INFO] Loading image: backgrounds/background1.png
+[22:10:10] [INFO] Loading image: UI/button_play.png
+[22:10:10] [INFO] Loading image: UI/button_play_hover.png
+[22:10:10] [INFO] Loading image: UI/button_setting.png
+[22:10:10] [INFO] Loading image: UI/button_setting_hover.png
+[22:10:10] [INFO] Loading maps
+[22:10:10] [INFO] Loading enemy trainers
+[22:10:10] [INFO] Loading image: character/ow7.png
+[22:10:10] [INFO] Loading image: exclamation.png
+[22:10:10] [INFO] Loading traders
+[22:10:10] [INFO] Loading image: character/ow3.png
+[22:10:10] [INFO] Loading image: ingame_ui/coin.png
+[22:10:10] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[22:10:10] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[22:10:10] [INFO] Loading image: UI/button_shop.png
+[22:10:10] [INFO] Loading image: UI/button_shop_hover.png
+[22:10:10] [INFO] Loading Player
+[22:10:10] [INFO] Loading image: character/ow1.png
+[22:10:10] [INFO] Loading bag
+[22:10:10] [INFO] OnlineManager initialized
+[22:10:10] [INFO] Loading image: ingame_ui/options1.png
+[22:10:10] [INFO] Loading image: UI/button_backpack.png
+[22:10:10] [INFO] Loading image: UI/button_backpack_hover.png
+[22:10:10] [INFO] Loading image: UI/button_x.png
+[22:10:10] [INFO] Loading image: UI/button_x_hover.png
+[22:10:10] [INFO] Loading image: UI/button_save.png
+[22:10:10] [INFO] Loading image: UI/button_save_hover.png
+[22:10:10] [INFO] Loading image: UI/button_load.png
+[22:10:10] [INFO] Loading image: UI/button_load_hover.png
+[22:10:10] [INFO] Loading image: UI/button_back.png
+[22:10:10] [INFO] Loading image: UI/button_back_hover.png
+[22:10:10] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[22:10:10] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[22:10:10] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[22:10:10] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[22:10:10] [INFO] Loading image: tileset/snow.png
+[22:10:10] [INFO] Loading image: tileset/gym.png
+[22:10:10] [INFO] Loading image: tileset/map.png
+[22:10:10] [INFO] Loading image: backgrounds/background2.png
+[22:10:10] [INFO] Changing scene to 'menu'
+[22:10:10] [INFO] Running the Game Loop ...
+[22:10:10] [INFO] Entering menu scene
+[22:10:10] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[22:10:11] [INFO] Changing scene to 'game'
+[22:10:11] [INFO] Entering game scene
+[22:10:11] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[22:10:11] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[22:10:12] [INFO] Loading image: UI/raw/UI_Flat_FrameMarker03a.png
+[22:10:12] [INFO] Loading image: UI/raw/UI_Flat_BarFill01g.png
+[22:10:12] [INFO] Loading image: UI/raw/UI_Flat_Banner03a.png
+[22:10:12] [INFO] Loading image: menu_sprites/menusprite1.png
+[22:10:12] [INFO] Loading image: UI/raw/UI_Flat_BarFill01a.png
+[22:10:12] [INFO] Loading image: menu_sprites/menusprite2.png
+[22:10:12] [INFO] Loading image: menu_sprites/menusprite3.png
+[22:10:12] [INFO] Loading image: menu_sprites/menusprite4.png
+[22:10:12] [INFO] Loading image: menu_sprites/menusprite5.png
+[22:10:12] [INFO] Loading image: menu_sprites/menusprite6.png
+[22:10:12] [INFO] Loading image: ingame_ui/potion.png
+[22:10:12] [INFO] Loading image: ingame_ui/ball.png
+[22:10:13] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[22:10:15] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 4.0s
+[22:10:20] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 8.0s
+[22:10:28] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 16.0s
+[22:14:14] [INFO] Initializing SceneManager
+[22:14:14] [INFO] Initializing Engine
+[22:14:14] [INFO] Loading image: backgrounds/background1.png
+[22:14:14] [INFO] Loading image: UI/button_play.png
+[22:14:14] [INFO] Loading image: UI/button_play_hover.png
+[22:14:14] [INFO] Loading image: UI/button_setting.png
+[22:14:14] [INFO] Loading image: UI/button_setting_hover.png
+[22:14:14] [INFO] Loading maps
+[22:14:14] [INFO] Loading enemy trainers
+[22:14:14] [INFO] Loading image: character/ow7.png
+[22:14:14] [INFO] Loading image: exclamation.png
+[22:14:14] [INFO] Loading traders
+[22:14:14] [INFO] Loading image: character/ow3.png
+[22:14:14] [INFO] Loading image: ingame_ui/coin.png
+[22:14:14] [INFO] Loading image: UI/raw/UI_Flat_Button01a_4.png
+[22:14:14] [INFO] Loading image: UI/raw/UI_Flat_Button01a_1.png
+[22:14:14] [INFO] Loading image: UI/button_shop.png
+[22:14:14] [INFO] Loading image: UI/button_shop_hover.png
+[22:14:14] [INFO] Loading Player
+[22:14:14] [INFO] Loading image: character/ow1.png
+[22:14:14] [INFO] Loading bag
+[22:14:14] [INFO] OnlineManager initialized
+[22:14:14] [INFO] Loading image: ingame_ui/options1.png
+[22:14:14] [INFO] Loading image: UI/button_backpack.png
+[22:14:14] [INFO] Loading image: UI/button_backpack_hover.png
+[22:14:14] [INFO] Loading image: UI/button_x.png
+[22:14:14] [INFO] Loading image: UI/button_x_hover.png
+[22:14:14] [INFO] Loading image: UI/button_save.png
+[22:14:14] [INFO] Loading image: UI/button_save_hover.png
+[22:14:14] [INFO] Loading image: UI/button_load.png
+[22:14:14] [INFO] Loading image: UI/button_load_hover.png
+[22:14:14] [INFO] Loading image: UI/button_back.png
+[22:14:14] [INFO] Loading image: UI/button_back_hover.png
+[22:14:14] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn03a.png
+[22:14:14] [INFO] Loading image: UI/raw/UI_Flat_ToggleOff03a.png
+[22:14:14] [INFO] Loading image: UI/raw/UI_Flat_BarFill01f.png
+[22:14:14] [INFO] Loading image: UI/raw/UI_Flat_ToggleOn02a.png
+[22:14:14] [INFO] Loading image: tileset/snow.png
+[22:14:14] [INFO] Loading image: tileset/gym.png
+[22:14:14] [INFO] Loading image: tileset/map.png
+[22:14:14] [INFO] Loading image: backgrounds/background2.png
+[22:14:14] [INFO] Changing scene to 'menu'
+[22:14:14] [INFO] Running the Game Loop ...
+[22:14:14] [INFO] Entering menu scene
+[22:14:14] [INFO] Loading sound: RBY 101 Opening (Part 1).ogg
+[22:14:15] [INFO] Changing scene to 'game'
+[22:14:15] [INFO] Entering game scene
+[22:14:15] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[22:14:15] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[22:14:17] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[22:14:17] [INFO] Changing scene to 'battle'
+[22:14:19] [INFO] Entering battle scene
+[22:14:19] [INFO] Loading sound: RBY 107 Battle! (Trainer).ogg
+[22:14:20] [INFO] Loading image: menu_sprites/menusprite2.png
+[22:14:20] [INFO] Loading image: menu_sprites/menusprite1.png
+[22:14:20] [INFO] Loading image: menu_sprites/menusprite3.png
+[22:14:20] [INFO] Loading image: menu_sprites/menusprite4.png
+[22:14:20] [INFO] Loading image: menu_sprites/menusprite5.png
+[22:14:20] [INFO] Loading image: menu_sprites/menusprite6.png
+[22:14:37] [INFO] Loading sound: RBY 108 Victory! (Trainer).ogg
+[22:14:39] [INFO] Changing scene to 'game'
+[22:14:39] [INFO] Entering game scene
+[22:14:39] [INFO] Loading sound: RBY 103 Pallet Town.ogg
+[22:14:39] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 1.0s
+[22:14:41] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 2.0s
+[22:14:41] [INFO] Loading image: UI/raw/UI_Flat_FrameMarker03a.png
+[22:14:41] [INFO] Loading image: UI/raw/UI_Flat_BarFill01g.png
+[22:14:41] [INFO] Loading image: UI/raw/UI_Flat_Banner03a.png
+[22:14:41] [INFO] Loading image: ingame_ui/potion.png
+[22:14:41] [INFO] Loading image: ingame_ui/ball.png
+[22:14:43] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 4.0s
+[22:14:48] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 8.0s
+[22:14:56] [WARNING] WebSocket connection error: [Errno 111] Connect call failed ('127.0.0.1', 8989), reconnecting in 16.0s
