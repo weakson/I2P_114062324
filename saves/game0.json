@@ -62,7 +62,7 @@
       { "name": "Charizard", "evo": 2, "atk": 70, "hp": 150, "max_hp": 200, "level": 36, "sprite_path": "menu_sprites/menusprite2.png", "prop": "fire" },
       { "name": "Blastoise", "evo": 2, "atk": 60, "hp": 120, "max_hp": 180, "level": 32, "sprite_path": "menu_sprites/menusprite3.png", "prop": "water" },
       { "name": "Venusaur",  "evo": 2, "atk": 60, "hp": 200,  "max_hp": 200, "level": 30, "sprite_path": "menu_sprites/menusprite4.png", "prop": "grass" },
-      { "name": "Gengar",    "evo": 2, "atk": 50, "hp": 150, "max_hp": 140, "level": 28, "sprite_path": "menu_sprites/menusprite5.png", "prop": "ghost" },
+      { "name": "Gengar",    "evo": 2, "atk": 50, "hp": 150, "max_hp": 150, "level": 28, "sprite_path": "menu_sprites/menusprite5.png", "prop": "ghost" },
       { "name": "Dragonite", "evo": 2, "atk": 90, "hp": 180, "max_hp": 220, "level": 40, "sprite_path": "menu_sprites/menusprite6.png", "prop": "dragon" }
     ],
     "items": [
